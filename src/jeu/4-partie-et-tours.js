@@ -28,17 +28,18 @@
     return S;
   }
 
-  // Tutoriel : un seul petit combat, toujours le même (une guêpe de 34 PV, qui ne tombe pas au 1er tour, et une main fixe). L'état porte tuto: true et n'est jamais sauvegardé.
+  // Tutoriel : un seul petit combat, toujours le même (une guêpe de 38 PV, qui ne tombe pas au 1er tour, et une main fixe). L'état porte tuto: true et n'est jamais sauvegardé.
   function newTutorial() {
     const S = newGame(7);
     const mk = k => ({ id: S.nextId++, k });
     S.tuto = true; S.hero = 'brin'; S.phase = 'play'; S.relicOffer = null; S.log = [];
-    S.enemies = [{ k: 'guepe', hp: 34, maxHp: 34, block: 0, burn: 0, str: 0, step: 0, alive: true }];
+    S.enemies = [{ k: 'guepe', hp: 38, maxHp: 38, block: 0, burn: 0, str: 0, step: 0, alive: true }];
     S.hand = ['taille', 'taille', 'garde', 'etin', 'racine'].map(mk);
     // Prochaine main : la pioche se tire par la fin, donc Taille, Taille, Parade, Étincelle, Pousse.
     S.draw = ['racine', 'etin', 'garde', 'taille', 'taille'].map(mk);
     S.deck = [...S.hand, ...S.draw].map(c => ({ ...c }));
     S.discard = []; S.exile = []; S.board = Array(9).fill(null); S.glued = [];
+    S.relics[1] = { k: 'aiguise', wins: 0 }; // une Pierre à aiguiser plantée en haut, pour montrer les reliques
     S.turn = 1; S.energy = S.maxEnergy; S.armor = 0; S.thorns = 0; S.target = 0;
     return S;
   }
