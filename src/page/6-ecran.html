@@ -1,0 +1,55 @@
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="banner" id="banner" hidden aria-live="polite"></div>
+<div class="cine" id="cine" hidden aria-live="polite"></div>
+<header class="top">
+  <h1>Case à case</h1>
+  <div class="meta"><span class="cnt"><span class="c1">Combat <b id="fight">1</b>/<span id="fightN">8</span></span><span class="c2">Tour <b id="turn">1</b></span></span><span class="sd">Seed <span id="seed"></span></span><button id="deckBtn" aria-label="Mon deck"><span class="lg">Deck </span><svg class="dkic smo" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" fill="#fff8e8" stroke="#1d1a16" stroke-width="2"/><rect x="3.5" y="5.5" width="13" height="17" rx="2.5" fill="var(--violet)" stroke="#1d1a16" stroke-width="2"/></svg><b id="deckn">10</b></button><button id="snd" class="snd" aria-label="Couper le son"></button><button id="help" aria-label="Aide et cartothèque"><span class="lg">Aide</span><span class="smo">?</span></button><button id="new" aria-label="Nouvelle partie"><span class="lg">Nouvelle partie</span><span class="smo">↻</span></button></div>
+</header>
+<section class="foes" id="foes" aria-label="Ennemis"></section>
+<section class="table">
+  <div class="bw"><div class="board" id="board" aria-label="Grille 3 par 3"></div></div>
+  <aside class="hero" id="hero" aria-label="Ton héros"></aside>
+</section>
+<section class="handzone" aria-label="Ta main">
+  <div class="hrow"><button id="pDraw" class="pile" aria-label="Voir la pioche"></button><p id="hint">Touche une carte, puis une case.</p><button id="pDisc" class="pile" aria-label="Voir la défausse"></button></div>
+  <div class="hand" id="hand"></div>
+</section>
+</div>
+<section class="guide" id="guide">
+  <button id="back" class="back">↑ Retour au jeu</button>
+  <div class="gin">
+    <div>
+      <h2>Combos de voisinage</h2>
+      <p class="rules">Une expédition de 8 combats, avec 2 élites, jusqu’à l’Épouvantail en chef. Entre les combats, des événements sur le chemin te proposent un choix : soin, carte, relique ou risque. Touche l’écran pendant une animation pour la passer. Chaque tour : 3 énergie, 5 cartes. Pose-les sur les cases libres, puis touche Jouer. Les cartes se jouent l’une après l’autre, de gauche à droite et de haut en bas : le petit numéro sur chaque carte posée donne son ordre. Certaines reliques changent cet ordre ou en profitent. Seules les voisines directes (haut, bas, gauche, droite) comptent. Touche un ennemi pour le cibler. La Brûlure inflige sa valeur à l’ennemi au début de son tour, puis baisse de 1 (3 Brûlure : 3 dégâts, puis il en reste 2). Après chaque victoire : prends une carte parmi trois, retire une carte de ton deck, ou passe. Au départ, après le 2e combat et après l’élite, tu plantes une relique sur une case : toute carte posée sur cette case profite de son effet.</p>
+      <ul id="combos"></ul>
+    </div>
+    <div>
+      <h2>Dernier tour</h2>
+      <ul id="log"></ul>
+      <p class="seedl">Seed de cette partie : <b id="seed2"></b></p>
+      <p class="seedl trace">Quelque chose cloche ? <button id="copyTrace" class="lnk">Copier la trace de la partie</button><br><small id="traceMsg">Chaque tour joué y est noté : grille, main, ennemis avant et après, et ce qui s’est passé.</small></p>
+      <textarea id="traceBox" class="tbox" rows="8" readonly hidden aria-label="Trace de la partie"></textarea>
+    </div>
+  </div>
+  <div class="gin codexw">
+    <h2>Reliques : <span id="relcodexn"></span></h2>
+    <p class="rules">Chaque relique se plante sur une case et y reste toute l’expédition. Touche une case vide avec une relique pour relire son effet.</p>
+    <div id="relcodex" class="rels"></div>
+  </div>
+  <div class="gin codexw">
+    <h2>Cartothèque : <span id="codexn"></span> cartes</h2>
+    <p class="rules">Quatre raretés, reconnaissables à la gemme en coin et au liseré. Les Légendaires ont un reflet holographique. Le Chiendent est un malus que le boss glisse dans ta défausse.</p>
+    <div id="rar" class="rar"></div>
+    <div id="codex"></div>
+  </div>
+</section>
+<div class="over" id="over" hidden>
+  <div class="ovb" id="ovb" role="dialog" aria-modal="true" aria-label="Fin de combat"></div>
+</div>
+<div class="over sheet" id="sheet" hidden>
+  <div class="shb" id="shb" role="dialog" aria-modal="true" aria-label="Tes cartes"></div>
+</div>
+<script>

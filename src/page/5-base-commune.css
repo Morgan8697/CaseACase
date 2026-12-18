@@ -1,0 +1,59 @@
+/* ===== Base commune : une seule source pour les tailles, les bords, les ombres, les boutons et les boîtes à choisir.
+   Tous les écrans (choix du personnage, reliques, événements, récompenses, fin de partie, piles) reprennent ces règles. ===== */
+:root{
+  --bw:3px;--bw-s:2.5px;                         /* bords : normal, fin */
+  --r-s:10px;--r:14px;--r-l:22px;                /* coins : bouton, boîte, fenêtre */
+  --sh-s:2px 2px 0 var(--ink);--sh:3px 3px 0 var(--ink);--sh-l:8px 8px 0 var(--ink);  /* ombres */
+  --fs-xs:12px;--fs-s:14px;--fs:16px;--fs-title:32px;   /* textes : petit, courant, nom, titre de fenêtre */
+  --tap:44px;                                    /* hauteur d'un bouton qu'on touche */
+  --tile:#fff8ea;--tile-sel:#fff3c9;             /* fond d'une boîte à choisir, puis choisie */
+}
+@media (max-width:640px){:root{--fs-s:13px;--fs:15px;--fs-title:26px;--tap:40px}}
+
+/* Fenêtres par-dessus le jeu */
+/* Une seule colonne, toujours : titre, texte, contenu, boutons. (La fenêtre ne doit jamais porter une classe déjà prise par un morceau du jeu, comme .hero.) */
+.ovb{background:var(--paper);border:4px solid var(--ink);border-radius:var(--r-l);box-shadow:var(--sh-l);padding:20px;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;text-align:center;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:none;align-content:start}
+.ovb.wide{max-width:640px}
+.ovb h2{font-size:var(--fs-title);line-height:1.05;margin:0;color:var(--red)}
+.ovb p{margin:0}
+.ovb>p,.sub{font-size:var(--fs-s);line-height:1.35}
+.ovb .acts{position:sticky;bottom:0;background:var(--paper);padding:8px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+@media (max-width:640px){.ovb{padding:14px 10px}}
+
+/* Boutons secondaires : même bord, même ombre, même hauteur partout */
+.meta button,.ovb .acts button:not(.go):not(.lnk),.chipbtn,.tabs button,.back{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:4px 14px;min-height:var(--tap);box-shadow:var(--sh);font-weight:600;font-size:var(--fs-s);line-height:1.1}
+.meta button:active,.ovb .acts button:not(.go):not(.lnk):active,.chipbtn:active,.tabs button:active{transform:translate(2px,2px);box-shadow:none}
+.chipbtn,.tabs button,.back{border-radius:999px;border-width:var(--bw-s);box-shadow:var(--sh-s)}
+.chipbtn{margin-left:4px}
+.tabs button{box-shadow:none}
+.back{position:sticky;top:10px;z-index:5;display:block;margin:0 auto 16px;background:#ffd66b;border-color:var(--paper);box-shadow:3px 3px 0 #000;padding:8px 18px;font-weight:700}
+@media (max-width:640px){
+  /* En-tête : les boutons restent petits pour tenir sur une ligne */
+  .meta button{min-height:36px;min-width:36px;padding:0 6px;font-size:14px;border-width:var(--bw-s);box-shadow:var(--sh-s);white-space:nowrap;line-height:1}
+}
+
+/* Boîtes à choisir : personnage, relique, choix d'événement */
+.relt,.herot,.evo{position:relative;min-width:0;background:var(--tile);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);font:inherit;padding:8px 10px}
+button.relt:active,.herot:active,.evo:active{transform:translate(2px,2px);box-shadow:none}
+.relt b,.herot b,.evo b{display:block;font-weight:700;font-size:var(--fs);line-height:1.15}
+.relt small,.herot small,.evo small{display:block;font-size:var(--fs-s);line-height:1.3}
+.relt.r-R{border-color:#2b8fbf}.relt.r-E{border-color:#b8337c}.relt.r-L{border-color:#d9a400;background:var(--tile-sel)}
+.relt.sel,.herot.sel{border-color:var(--orange);background:var(--tile-sel);box-shadow:3px 3px 0 var(--orange);transform:translateY(-2px)}
+.relt.sel::after,.herot.sel::after{content:"✓";position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;border:var(--bw) solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1}
+/* Relique : icône à gauche, texte à droite */
+.relt{display:flex;gap:10px;align-items:center;text-align:left}
+.relt .ri{flex:none;width:36px;text-align:center;font-size:30px;line-height:1}
+.relt>span:last-child{min-width:0;flex:1}
+.relt b{display:flex;align-items:center;gap:6px}
+.relt .gem{width:18px;height:18px;flex:none}
+.relt em{display:block;font-size:var(--fs-xs);opacity:.75;font-style:normal}
+/* Personnage : dessin en haut, texte dessous; les 4 boîtes ont la même taille */
+.ovb .heros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin:2px 0;text-align:center}
+.herot{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;width:100%;height:100%;padding:8px 6px 10px;text-align:center}
+.herot .hs{display:block;width:64px;height:58px;flex:none}.herot .hs svg{width:100%;height:100%}
+.herot i{display:block;font-style:normal;font-size:var(--fs-xs);opacity:.75}
+.herot small{margin-top:4px}
+@media (max-width:640px){.herot .hs{width:50px;height:44px}}
+/* Choix d'événement : une ligne par choix */
+.evo{display:grid;gap:2px;text-align:left;padding:10px 14px}
+.evo b{color:var(--red)}
