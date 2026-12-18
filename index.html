@@ -2029,8 +2029,10 @@ if (typeof module !== 'undefined') module.exports = GAME;
       { ms: 3000, html: scene('night', foes.slice(0, 3).map((k, i, a) => actor(SPRITE[k], 'gloat', `left:${a.length === 1 ? 30 : 4 + i * (92 / a.length)}%;bottom:6%;width:${a.length === 1 ? 40 : 88 / a.length}%;animation-delay:${i * 0.15}s`)).join('')), cap: 'Les nuisibles gardent le potager… pour cette fois.', cls: 'lose' },
     ],
   };
+  // Les cinématiques jouent aussi quand le téléphone demande moins d'animations : les images restent alors fixes (CSS), et un appui passe toujours.
+  const pause = ms => (skip ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, ms); skipWake = () => { clearTimeout(t); r(); }; }));
   async function cine(kind, foes = []) {
-    if (reduce || !CINE[kind]) return;
+    if (!CINE[kind]) return;
     const box = $('cine'), mine = !busy;
     busy = true; if (mine) skip = false;
     box.hidden = false; if (kind === 'win' || kind === 'lose') SND.mood('none');
@@ -2039,7 +2041,7 @@ if (typeof module !== 'undefined') module.exports = GAME;
         if (skip) break;
         if (p.sfx) SND.sfx(p.sfx);
         box.innerHTML = `${p.html}<p class="cap ${p.cls || ''}">${esc(p.cap)}</p><p class="cskip">Touche l’écran pour passer</p>`;
-        await wait(p.ms);
+        await pause(p.ms);
       }
     } finally { box.hidden = true; box.innerHTML = ''; if (mine) { busy = false; skip = false; skipWake = null; } }
   }
@@ -2059,7 +2061,8 @@ if (typeof module !== 'undefined') module.exports = GAME;
         if (after.phase === 'play') { dealIn(); await wait(200); }
       } else {
         S = after; render();
-        if (!reduce && before.phase !== 'play' && after.phase === 'play') { if (GAME.FIGHTS[after.fight]?.boss) await cine('boss'); dealIn(); await fightBanner(); }
+        if (a.t === 'end' && !after.tuto) { if (after.phase === 'lost') await cine('lose', before.enemies.filter(e => e.alive).map(e => e.k).filter(k => SPRITE[k])); else if (after.phase === 'won') await cine('win'); }
+        else if (before.phase !== 'play' && after.phase === 'play') { if (GAME.FIGHTS[after.fight]?.boss) await cine('boss'); if (!reduce) { dealIn(); await fightBanner(); } }
       }
     } finally { S = after; busy = false; skip = false; skipWake = null; $('banner').hidden = true; $('board').classList.remove('spent'); const en = $('end'); if (en) en.disabled = S.phase !== 'play'; }
   }
