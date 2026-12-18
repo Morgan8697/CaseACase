@@ -65,7 +65,8 @@
       if (a.t === 'end' && !reduce) {
         S = before; render();
         await animate(events);
-        if (after.phase === 'lost') await cine('lose', before.enemies.filter(e => e.alive).map(e => e.k).filter(k => SPRITE[k]));
+        if (after.tuto && after.phase !== 'play') await banner(after.phase === 'won' ? 'Victoire !' : 'Défaite…', '', after.phase === 'won' ? 'win' : 'foes');
+        else if (after.phase === 'lost') await cine('lose', before.enemies.filter(e => e.alive).map(e => e.k).filter(k => SPRITE[k]));
         else if (after.phase === 'won') await cine('win');
         else if (after.phase !== 'play') await banner('Victoire !', '', 'win');
         S = after; $('board').classList.remove('spent'); render();

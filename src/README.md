@@ -11,7 +11,8 @@ La page publiée est un seul fichier, `index.html`. Il est assemblé à partir d
   - `5-grille.js` : ordre de jeu, calcul de chaque case, aperçu.
   - `6-combat.js` : dégâts, brûlure, tour des ennemis.
   - `7-expedition-et-actions.js` : récompenses, événements, toutes les actions du joueur, anciennes sauvegardes.
-- `src/affichage/` : dessins et icônes, cartes et grille, écran, son, animations, cinématiques, trace, actions et sauvegarde.
+- `src/affichage/` : dessins et icônes, cartes et grille, écran, son, animations, cinématiques, trace, tutoriel, actions et sauvegarde.
+  - `8-tutoriel.js` : le petit combat guidé (bulles d’une ligne). Sa logique est `GAME.newTutorial()` dans `jeu/4-partie-et-tours.js`; il n’est jamais sauvegardé.
 - `src/page/` : le haut de la page, le style (CSS) et la structure de l’écran.
   `5-base-commune.css` est la base de style partagée : tailles de texte, bords, ombres, un seul style de bouton et un seul style de boîte à choisir. Un nouvel écran doit reprendre ces règles plutôt que d’en inventer de nouvelles.
 

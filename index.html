@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case à case : l’expédition</title>
-<meta name="claude:search" content="Un jeu de cartes tour par tour jouable dans le navigateur, façon jeu de plateau. On pose ses cartes sur une grille de 3 par 3 et les cartes voisines se combinent avant de frapper trois ennemis cartoon. Style rétro dessin animé, contours épais, fond moutarde. Genre roguelike de cartes et deckbuilder : 32 cartes de quatre raretés, une expédition de cinq combats, une pioche et une défausse consultables.">
+<meta name="claude:search" content="Un jeu de cartes tour par tour jouable dans le navigateur, façon jeu de plateau. On pose ses cartes sur une grille de 3 par 3 : les cartes voisines se combinent et se jouent dans l’ordre, contre les nuisibles cartoon d’un potager. Style rétro dessin animé, contours épais, fond moutarde. Roguelike de cartes et deckbuilder : 33 cartes de quatre raretés, 20 reliques, 4 personnages, une expédition de 8 combats avec des événements, et un petit tutoriel jouable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -527,6 +527,22 @@ button.relt:active,.herot:active,.evo:active{transform:translate(2px,2px);box-sh
 /* Choix d'événement : une ligne par choix */
 .evo{display:grid;gap:2px;text-align:left;padding:10px 14px}
 .evo b{color:var(--red)}
+
+/* Tutoriel : une bulle d'une ligne à la place du titre (le bouton son reste), et ce qu'il faut toucher qui pulse.
+   Classes propres au tutoriel : elles ne servent nulle part ailleurs dans le jeu. */
+.tuto-bulle{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--tile-sel);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:5px 5px 5px 12px;font-size:var(--fs);font-weight:700;line-height:1.2;text-align:left}
+.tuto-bulle[hidden]{display:none}
+.tuto-bulle>span{flex:1;min-width:0}
+.tuto-bulle .tuto-passe{flex:none;background:var(--paper);color:var(--ink);border:var(--bw-s) solid var(--ink);border-radius:999px;box-shadow:var(--sh-s);padding:2px 12px;min-height:36px;font:inherit;font-size:var(--fs-s);font-weight:600}
+.tuto-bulle .tuto-passe:active{transform:translate(2px,2px);box-shadow:none}
+.app.en-tuto .top h1,.app.en-tuto .meta>:not(#snd){display:none}
+.app.en-tuto .top{flex-wrap:nowrap}
+.app.en-tuto .meta{flex:none}
+.app .tuto-vise{outline:3px solid var(--orange);outline-offset:2px;animation:tutoVise 1.1s ease-in-out infinite}
+@keyframes tutoVise{50%{outline-offset:6px;outline-color:#ffc93c}}
+@media (prefers-reduced-motion:reduce){.app .tuto-vise{animation:none}}
+.tuto-aide{margin:0 0 10px}
+@media (max-width:640px){.tuto-bulle{font-size:var(--fs-s);border-width:var(--bw-s);box-shadow:var(--sh-s);padding:2px 3px 2px 10px;gap:6px}.tuto-bulle .tuto-passe{min-height:30px;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -535,6 +551,7 @@ button.relt:active,.herot:active,.evo:active{transform:translate(2px,2px);box-sh
 <div class="cine" id="cine" hidden aria-live="polite"></div>
 <header class="top">
   <h1>Case à case</h1>
+  <div class="tuto-bulle" id="tuto" hidden aria-live="polite"></div>
   <div class="meta"><span class="cnt"><span class="c1">Combat <b id="fight">1</b>/<span id="fightN">8</span></span><span class="c2">Tour <b id="turn">1</b></span></span><span class="sd">Seed <span id="seed"></span></span><button id="deckBtn" aria-label="Mon deck"><span class="lg">Deck </span><svg class="dkic smo" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="2.5" fill="#fff8e8" stroke="#1d1a16" stroke-width="2"/><rect x="3.5" y="5.5" width="13" height="17" rx="2.5" fill="var(--violet)" stroke="#1d1a16" stroke-width="2"/></svg><b id="deckn">10</b></button><button id="snd" class="snd" aria-label="Couper le son"></button><button id="help" aria-label="Aide et cartothèque"><span class="lg">Aide</span><span class="smo">?</span></button><button id="new" aria-label="Nouvelle partie"><span class="lg">Nouvelle partie</span><span class="smo">↻</span></button></div>
 </header>
 <section class="foes" id="foes" aria-label="Ennemis"></section>
@@ -552,6 +569,7 @@ button.relt:active,.herot:active,.evo:active{transform:translate(2px,2px);box-sh
   <div class="gin">
     <div>
       <h2>Combos de voisinage</h2>
+      <p class="tuto-aide"><button id="tutoAide" class="chipbtn">Rejouer le tutoriel</button></p>
       <p class="rules">Une expédition de 8 combats, avec 2 élites, jusqu’à l’Épouvantail en chef. Entre les combats, des événements sur le chemin te proposent un choix : soin, carte, relique ou risque. Touche l’écran pendant une animation pour la passer. Chaque tour : 3 énergie, 5 cartes. Pose-les sur les cases libres, puis touche Jouer. Les cartes se jouent l’une après l’autre, de gauche à droite et de haut en bas : le petit numéro sur chaque carte posée donne son ordre. Certaines reliques changent cet ordre ou en profitent. Seules les voisines directes (haut, bas, gauche, droite) comptent. Touche un ennemi pour le cibler. La Brûlure inflige sa valeur à l’ennemi au début de son tour, puis baisse de 1 (3 Brûlure : 3 dégâts, puis il en reste 2). Après chaque victoire : prends une carte parmi trois, retire une carte de ton deck, ou passe. Au départ, après le 2e combat et après l’élite, tu plantes une relique sur une case : toute carte posée sur cette case profite de son effet.</p>
       <ul id="combos"></ul>
     </div>
@@ -762,6 +780,21 @@ const GAME = (() => {
     S.deck = STARTER.map(k => ({ id: S.nextId++, k }));
     startFight(S, []);
     S.phase = 'hero'; S.hero = null;
+    return S;
+  }
+
+  // Tutoriel : un seul petit combat, toujours le même (une guêpe de 34 PV, qui ne tombe pas au 1er tour, et une main fixe). L'état porte tuto: true et n'est jamais sauvegardé.
+  function newTutorial() {
+    const S = newGame(7);
+    const mk = k => ({ id: S.nextId++, k });
+    S.tuto = true; S.hero = 'brin'; S.phase = 'play'; S.relicOffer = null; S.log = [];
+    S.enemies = [{ k: 'guepe', hp: 34, maxHp: 34, block: 0, burn: 0, str: 0, step: 0, alive: true }];
+    S.hand = ['taille', 'taille', 'garde', 'etin', 'racine'].map(mk);
+    // Prochaine main : la pioche se tire par la fin, donc Taille, Taille, Parade, Étincelle, Pousse.
+    S.draw = ['racine', 'etin', 'garde', 'taille', 'taille'].map(mk);
+    S.deck = [...S.hand, ...S.draw].map(c => ({ ...c }));
+    S.discard = []; S.exile = []; S.board = Array(9).fill(null); S.glued = [];
+    S.turn = 1; S.energy = S.maxEnergy; S.armor = 0; S.thorns = 0; S.target = 0;
     return S;
   }
 
@@ -1113,6 +1146,7 @@ const GAME = (() => {
   }
 
   function winFight(S, ev) {
+    if (S.tuto) { S.phase = 'won'; S.hand = []; S.board = Array(9).fill(null); ev.push({ t: 'note', txt: 'La guêpe est vaincue !' }); return; }
     S.fight++;
     S.hand = []; S.draw = []; S.discard = []; S.exile = []; S.board = Array(9).fill(null); S.glued = [];
     if (S.fight >= FIGHTS.length) { S.phase = 'won'; ev.push({ t: 'note', txt: 'Le potager est sauvé !' }); return; }
@@ -1240,7 +1274,7 @@ const GAME = (() => {
     return d;
   }
 
-  return { PATH, EVENTS, migrate, CENTER, CORNERS, TAGS, RARITY, CARDS, ENEMIES, FIGHTS, COMBOS, POOL, MIN_DECK, RELICS, HEROES, heroOf, CELLN, costAt, relicAt, order, newGame, act, computeBoard, links, preview, intent, incoming, nbrs };
+  return { PATH, EVENTS, migrate, newTutorial, CENTER, CORNERS, TAGS, RARITY, CARDS, ENEMIES, FIGHTS, COMBOS, POOL, MIN_DECK, RELICS, HEROES, heroOf, CELLN, costAt, relicAt, order, newGame, act, computeBoard, links, preview, intent, incoming, nbrs };
 })();
 if (typeof module !== 'undefined') module.exports = GAME;
 </script>
@@ -1601,7 +1635,7 @@ if (typeof module !== 'undefined') module.exports = GAME;
     $('hint').textContent = sc ? GAME.CARDS[sc.k].txt : S.board.some(Boolean) ? 'Touche une carte posée pour la reprendre.' : 'Touche une carte, puis une case.';
     $('hint').classList.toggle('on', !!sc);
 
-    renderOver(); renderSheet();
+    renderOver(); renderSheet(); renderTuto();
   }
 
   function renderOver() {
@@ -1609,12 +1643,14 @@ if (typeof module !== 'undefined') module.exports = GAME;
     if (S.phase === 'play') { ov.hidden = true; return; }
     ov.hidden = false;
     let h = '';
-    if (S.phase === 'hero') {
+    if (S.tuto) {
+      h = tutoFin();
+    } else if (S.phase === 'hero') {
       const H = GAME.HEROES;
       h = `<h2>Qui part en expédition ?</h2>
         <p>Chaque personnage a un petit avantage pour toute l’expédition.</p>
         <div class="heros">${Object.keys(H).map(k => `<button class="herot${hsel === k ? ' sel' : ''}" data-hero="${k}" aria-pressed="${hsel === k}"><span class="hs">${HEROSPR[k]}</span><span><b>${esc(H[k].name)}</b><i>${esc(H[k].title)}</i><small>${esc(H[k].txt)}</small></span></button>`).join('')}</div>
-        <div class="acts"><button id="heroGo" class="go sm" ${hsel ? '' : 'disabled'}>Partir</button></div>`;
+        <div class="acts"><button id="tutoGo">Tutoriel</button><button id="heroGo" class="go sm" ${hsel ? '' : 'disabled'}>Partir</button></div>`;
     } else if (S.phase === 'relic') {
       const first = S.fight === 0 && S.turn <= 1 && !S.reward, last = GAME.FIGHTS[S.fight - 1];
       h = `<h2>${first ? 'Choisis ta première relique' : last && last.elite ? 'Relique d’élite !' : 'Une relique t’attend'}</h2>
@@ -2007,7 +2043,8 @@ if (typeof module !== 'undefined') module.exports = GAME;
       if (a.t === 'end' && !reduce) {
         S = before; render();
         await animate(events);
-        if (after.phase === 'lost') await cine('lose', before.enemies.filter(e => e.alive).map(e => e.k).filter(k => SPRITE[k]));
+        if (after.tuto && after.phase !== 'play') await banner(after.phase === 'won' ? 'Victoire !' : 'Défaite…', '', after.phase === 'won' ? 'win' : 'foes');
+        else if (after.phase === 'lost') await cine('lose', before.enemies.filter(e => e.alive).map(e => e.k).filter(k => SPRITE[k]));
         else if (after.phase === 'won') await cine('win');
         else if (after.phase !== 'play') await banner('Victoire !', '', 'win');
         S = after; $('board').classList.remove('spent'); render();
@@ -2068,11 +2105,62 @@ if (typeof module !== 'undefined') module.exports = GAME;
     catch { const t = $('traceBox'); t.hidden = false; t.value = txt; t.focus(); t.select(); msg.textContent = 'Copie automatique impossible : sélectionne le texte ci-dessous et copie-le.'; }
   }
 
+  // ===== Tutoriel : un petit combat guidé contre une guêpe, avec une bulle d'une ligne à la place du titre. =====
+  // Le joueur joue lui-même; la bulle dit seulement quoi toucher. L'état du tutoriel (tuto: true) n'est jamais sauvegardé.
+  // Accès : la toute première visite (aucune sauvegarde) commence par lui; ensuite, bouton « Tutoriel » au choix du
+  // personnage et « Rejouer le tutoriel » dans l'Aide. Ici, que des fonctions : elles servent dès le démarrage.
+  function tutoVu() { try { return localStorage.getItem('cac-tuto') === 'vu'; } catch { return true; } }
+  function startTuto() {
+    sel = null; rsel = null; prune = false; psel = null; rlsel = null; plsel = null; hsel = null; view = null;
+    S = GAME.newTutorial(); render();
+    $('app').scrollIntoView({ behavior: 'auto' });
+  }
+  // Fin ou « Passer » : on retrouve la partie sauvegardée, sinon une nouvelle expédition.
+  function quitTuto() {
+    try { localStorage.setItem('cac-tuto', 'vu'); } catch {}
+    sel = null; view = null;
+    const local = loadLocal();
+    if (local) resume(local.s, local.at, 'là où tu l’avais laissée');
+    else reset(GAME.newGame(seed()));
+  }
+  // Fenêtre de fin : le but du vrai jeu en une phrase.
+  function tutoFin() {
+    const local = loadLocal(), going = local && !['won', 'lost', 'hero'].includes(local.s.phase);
+    return (S.phase === 'won' ? '<h2>Bien joué !</h2>' : '<h2>Presque !</h2><p>Colle tes cartes pour faire des combos.</p>') +
+      `<p>Ton but : traverser l’expédition, ${GAME.FIGHTS.length} combats jusqu’à l’Épouvantail en chef. Après chaque victoire, ton deck grandit.</p>
+      <div class="acts"><button id="tutoRejoue">Rejouer</button><button id="tutoFin" class="go sm">${going ? 'Reprendre' : 'Partir'}</button></div>`;
+  }
+  // La bulle de l'étape en cours, et ce qu'il faut toucher, qui pulse.
+  function renderTuto() {
+    const on = !!(S && S.tuto), b = $('tuto');
+    $('app').classList.toggle('en-tuto', on);
+    document.querySelectorAll('.tuto-vise').forEach(e => e.classList.remove('tuto-vise'));
+    if (!on || S.phase !== 'play') { b.hidden = true; return; }
+    const cells = is => is.map(i => $('board').querySelector(`.cell[data-cell="${i}"]`));
+    const empty = i => !S.board[i] && !S.glued.includes(i);
+    const placed = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i => S.board[i]);
+    let txt, vise = [];
+    if (replaying()) txt = 'Tes cartes jouent, puis la guêpe attaque.';
+    else if (S.turn === 1 && !placed.length) {
+      if (sel == null) { txt = 'Bats la guêpe ! Touche une carte de ta main.'; vise = [...$('hand').querySelectorAll('.card:not([aria-disabled])')]; }
+      else { txt = 'Puis touche une case de la grille.'; vise = cells([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(empty)); }
+    } else if (S.turn === 1 && !GAME.links(S).length) {
+      if (!S.energy) { txt = 'Plus d’énergie : touche une carte posée pour la reprendre.'; vise = cells(placed); }
+      else if (placed.some(i => GAME.nbrs(i).some(j => S.board[j]))) { txt = 'Pas de combo entre ces deux-là. Essaie deux Lames côte à côte.'; vise = [...$('hand').querySelectorAll('.card:not([aria-disabled])')]; }
+      else if (sel == null) { txt = 'Ajoute une carte juste à côté : les voisines font des combos.'; vise = [...$('hand').querySelectorAll('.card:not([aria-disabled])')]; }
+      else { txt = 'Pose-la sur une case collée à ta 1re carte.'; vise = cells([...new Set(placed.flatMap(GAME.nbrs))].filter(empty)); }
+    } else if (S.turn === 1) { txt = 'Combo ! Les numéros donnent l’ordre de jeu. Touche Jouer.'; vise = [$('end')]; }
+    else if (!placed.length) { txt = 'En haut, la guêpe annonce son coup. À toi de la finir !'; vise = [...$('foes').querySelectorAll('.intent')]; }
+    else { txt = 'Touche Jouer quand tu es prêt.'; vise = [$('end')]; }
+    b.innerHTML = `<span>${esc(txt)}</span><button id="tutoPasse" class="tuto-passe">Passer</button>`;
+    b.hidden = false;
+    vise.filter(Boolean).forEach(e => e.classList.add('tuto-vise'));
+  }
   function dispatch(a) {
     const before = S, r = GAME.act(S, a);
     if (r.error) { $('hint').textContent = r.error; SND.sfx('error'); return false; }
     SND.sfx({ place: 'place', unplace: 'unplace', pick: 'coin', relic: 'chime', hero: 'chime', event: 'chime', end: 'whoosh', prune: 'unplace' }[a.t] || 'tap');
-    try { trace(a, before, r); } catch (e) { /* la trace ne doit jamais bloquer le jeu */ }
+    try { if (!S.tuto) trace(a, before, r); } catch (e) { /* la trace ne doit jamais bloquer le jeu */ }
     S = r.state; fresh = false; persist(); show(before, r.state, a, r.events); return true;
   }
   const reset = st => { TRACE = []; S = st; fresh = true; persist(); saveTrace(); hsel = null; sel = null; rsel = null; prune = false; psel = null; view = null; render(); cine('intro'); };
@@ -2081,6 +2169,9 @@ if (typeof module !== 'undefined') module.exports = GAME;
     const sb = ev.target.closest('#snd'); if (sb) { SND.toggle(); SND.unlock(); sndBtn(); return; }
     if (busy) { skip = true; if (skipWake) skipWake(); return; }
     const t = ev.target.closest('button'); if (!t) return;
+    // Tutoriel
+    if (t.id === 'tutoPasse' || t.id === 'tutoFin') { quitTuto(); return; }
+    if (t.id === 'tutoGo' || t.id === 'tutoRejoue' || t.id === 'tutoAide') { startTuto(); return; }
     if (t.id === 'new' && !fresh && !['won', 'lost'].includes(S.phase) && !t.dataset.arm) {
       t.dataset.arm = '1'; const old = t.innerHTML; t.innerHTML = '<span>Sûr ?</span>'; t.classList.add('arm');
       $('hint').textContent = 'Retouche « Nouvelle partie » pour abandonner l’expédition en cours.';
@@ -2175,12 +2266,13 @@ if (typeof module !== 'undefined') module.exports = GAME;
     return d && d.v === 4 && Array.isArray(d.board) && Array.isArray(d.deck) && Array.isArray(d.relics) ? d : null;
   };
   function persist() {
+    if (S && S.tuto) return; // le tutoriel ne remplace jamais la vraie partie
     savedAt = Date.now();
     try { localStorage.setItem(SKEY, JSON.stringify({ at: savedAt, s: S })); } catch {}
     dbDirty = true; flushDb();
   }
   async function flushDb() {
-    if (!dbDoc || dbBusy || !dbDirty) return;
+    if (!dbDoc || dbBusy || !dbDirty || (S && S.tuto)) return;
     dbBusy = true; dbDirty = false;
     try { await dbDoc.set({ at: savedAt, s: JSON.stringify(S) }); } catch { /* la sauvegarde locale suffit */ }
     dbBusy = false; if (dbDirty) setTimeout(flushDb, 400);
@@ -2210,6 +2302,7 @@ if (typeof module !== 'undefined') module.exports = GAME;
     const hot = valid(d), local = hot ? null : loadLocal();
     if (hot) { S = hot; TRACE = Array.isArray(S._trace) ? S._trace : loadTrace(); delete S._trace; render(); persist(); }
     else if (local) resume(local.s, local.at, 'là où tu l’avais laissée');
+    else if (!tutoVu()) { S = GAME.newTutorial(); fresh = true; TRACE = []; render(); } // toute première visite : le tutoriel d'abord
     else { S = GAME.newGame(seed()); fresh = true; TRACE = []; render(); cine('intro'); }
     connectDb();
   };

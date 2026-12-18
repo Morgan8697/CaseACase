@@ -58,7 +58,7 @@
     $('hint').textContent = sc ? GAME.CARDS[sc.k].txt : S.board.some(Boolean) ? 'Touche une carte posée pour la reprendre.' : 'Touche une carte, puis une case.';
     $('hint').classList.toggle('on', !!sc);
 
-    renderOver(); renderSheet();
+    renderOver(); renderSheet(); renderTuto();
   }
 
   function renderOver() {
@@ -66,12 +66,14 @@
     if (S.phase === 'play') { ov.hidden = true; return; }
     ov.hidden = false;
     let h = '';
-    if (S.phase === 'hero') {
+    if (S.tuto) {
+      h = tutoFin();
+    } else if (S.phase === 'hero') {
       const H = GAME.HEROES;
       h = `<h2>Qui part en expédition ?</h2>
         <p>Chaque personnage a un petit avantage pour toute l’expédition.</p>
         <div class="heros">${Object.keys(H).map(k => `<button class="herot${hsel === k ? ' sel' : ''}" data-hero="${k}" aria-pressed="${hsel === k}"><span class="hs">${HEROSPR[k]}</span><span><b>${esc(H[k].name)}</b><i>${esc(H[k].title)}</i><small>${esc(H[k].txt)}</small></span></button>`).join('')}</div>
-        <div class="acts"><button id="heroGo" class="go sm" ${hsel ? '' : 'disabled'}>Partir</button></div>`;
+        <div class="acts"><button id="tutoGo">Tutoriel</button><button id="heroGo" class="go sm" ${hsel ? '' : 'disabled'}>Partir</button></div>`;
     } else if (S.phase === 'relic') {
       const first = S.fight === 0 && S.turn <= 1 && !S.reward, last = GAME.FIGHTS[S.fight - 1];
       h = `<h2>${first ? 'Choisis ta première relique' : last && last.elite ? 'Relique d’élite !' : 'Une relique t’attend'}</h2>

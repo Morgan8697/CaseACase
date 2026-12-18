@@ -28,6 +28,21 @@
     return S;
   }
 
+  // Tutoriel : un seul petit combat, toujours le même (une guêpe de 34 PV, qui ne tombe pas au 1er tour, et une main fixe). L'état porte tuto: true et n'est jamais sauvegardé.
+  function newTutorial() {
+    const S = newGame(7);
+    const mk = k => ({ id: S.nextId++, k });
+    S.tuto = true; S.hero = 'brin'; S.phase = 'play'; S.relicOffer = null; S.log = [];
+    S.enemies = [{ k: 'guepe', hp: 34, maxHp: 34, block: 0, burn: 0, str: 0, step: 0, alive: true }];
+    S.hand = ['taille', 'taille', 'garde', 'etin', 'racine'].map(mk);
+    // Prochaine main : la pioche se tire par la fin, donc Taille, Taille, Parade, Étincelle, Pousse.
+    S.draw = ['racine', 'etin', 'garde', 'taille', 'taille'].map(mk);
+    S.deck = [...S.hand, ...S.draw].map(c => ({ ...c }));
+    S.discard = []; S.exile = []; S.board = Array(9).fill(null); S.glued = [];
+    S.turn = 1; S.energy = S.maxEnergy; S.armor = 0; S.thorns = 0; S.target = 0;
+    return S;
+  }
+
   function startFight(S, ev) {
     const f = FIGHTS[S.fight];
     S.enemies = f.foes.map(k => { const hp = Math.round(ENEMIES[k].hp * (f.hpx || 1)); return { k, hp, maxHp: hp, block: 0, burn: 0, str: f.str || 0, step: 0, alive: true }; });

@@ -14,7 +14,7 @@ cat src/jeu/1-donnees-cartes.js src/jeu/2-donnees-ennemis-chemin.js src/jeu/3-do
   printf '</script>\n<script>\n'
   cat src/affichage/1-icones-et-dessins.js src/affichage/2-cartes-et-grille.js src/affichage/3-ecran.js \
       src/affichage/4-son.js src/affichage/5-animations.js src/affichage/6-cinematiques.js \
-      src/affichage/7-trace.js src/affichage/8-actions-et-sauvegarde.js
+      src/affichage/7-trace.js src/affichage/8-tutoriel.js src/affichage/9-actions-et-sauvegarde.js
   printf '\n</script>\n</body>\n</html>\n'
 } > index.html
 echo "index.html : $(wc -c < index.html) octets"

@@ -2,7 +2,7 @@
     const before = S, r = GAME.act(S, a);
     if (r.error) { $('hint').textContent = r.error; SND.sfx('error'); return false; }
     SND.sfx({ place: 'place', unplace: 'unplace', pick: 'coin', relic: 'chime', hero: 'chime', event: 'chime', end: 'whoosh', prune: 'unplace' }[a.t] || 'tap');
-    try { trace(a, before, r); } catch (e) { /* la trace ne doit jamais bloquer le jeu */ }
+    try { if (!S.tuto) trace(a, before, r); } catch (e) { /* la trace ne doit jamais bloquer le jeu */ }
     S = r.state; fresh = false; persist(); show(before, r.state, a, r.events); return true;
   }
   const reset = st => { TRACE = []; S = st; fresh = true; persist(); saveTrace(); hsel = null; sel = null; rsel = null; prune = false; psel = null; view = null; render(); cine('intro'); };
@@ -11,6 +11,9 @@
     const sb = ev.target.closest('#snd'); if (sb) { SND.toggle(); SND.unlock(); sndBtn(); return; }
     if (busy) { skip = true; if (skipWake) skipWake(); return; }
     const t = ev.target.closest('button'); if (!t) return;
+    // Tutoriel
+    if (t.id === 'tutoPasse' || t.id === 'tutoFin') { quitTuto(); return; }
+    if (t.id === 'tutoGo' || t.id === 'tutoRejoue' || t.id === 'tutoAide') { startTuto(); return; }
     if (t.id === 'new' && !fresh && !['won', 'lost'].includes(S.phase) && !t.dataset.arm) {
       t.dataset.arm = '1'; const old = t.innerHTML; t.innerHTML = '<span>Sûr ?</span>'; t.classList.add('arm');
       $('hint').textContent = 'Retouche « Nouvelle partie » pour abandonner l’expédition en cours.';
@@ -105,12 +108,13 @@
     return d && d.v === 4 && Array.isArray(d.board) && Array.isArray(d.deck) && Array.isArray(d.relics) ? d : null;
   };
   function persist() {
+    if (S && S.tuto) return; // le tutoriel ne remplace jamais la vraie partie
     savedAt = Date.now();
     try { localStorage.setItem(SKEY, JSON.stringify({ at: savedAt, s: S })); } catch {}
     dbDirty = true; flushDb();
   }
   async function flushDb() {
-    if (!dbDoc || dbBusy || !dbDirty) return;
+    if (!dbDoc || dbBusy || !dbDirty || (S && S.tuto)) return;
     dbBusy = true; dbDirty = false;
     try { await dbDoc.set({ at: savedAt, s: JSON.stringify(S) }); } catch { /* la sauvegarde locale suffit */ }
     dbBusy = false; if (dbDirty) setTimeout(flushDb, 400);
@@ -140,6 +144,7 @@
     const hot = valid(d), local = hot ? null : loadLocal();
     if (hot) { S = hot; TRACE = Array.isArray(S._trace) ? S._trace : loadTrace(); delete S._trace; render(); persist(); }
     else if (local) resume(local.s, local.at, 'là où tu l’avais laissée');
+    else if (!tutoVu()) { S = GAME.newTutorial(); fresh = true; TRACE = []; render(); } // toute première visite : le tutoriel d'abord
     else { S = GAME.newGame(seed()); fresh = true; TRACE = []; render(); cine('intro'); }
     connectDb();
   };

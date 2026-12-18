@@ -26,6 +26,7 @@
   }
 
   function winFight(S, ev) {
+    if (S.tuto) { S.phase = 'won'; S.hand = []; S.board = Array(9).fill(null); ev.push({ t: 'note', txt: 'La guêpe est vaincue !' }); return; }
     S.fight++;
     S.hand = []; S.draw = []; S.discard = []; S.exile = []; S.board = Array(9).fill(null); S.glued = [];
     if (S.fight >= FIGHTS.length) { S.phase = 'won'; ev.push({ t: 'note', txt: 'Le potager est sauvé !' }); return; }
@@ -153,6 +154,6 @@
     return d;
   }
 
-  return { PATH, EVENTS, migrate, CENTER, CORNERS, TAGS, RARITY, CARDS, ENEMIES, FIGHTS, COMBOS, POOL, MIN_DECK, RELICS, HEROES, heroOf, CELLN, costAt, relicAt, order, newGame, act, computeBoard, links, preview, intent, incoming, nbrs };
+  return { PATH, EVENTS, migrate, newTutorial, CENTER, CORNERS, TAGS, RARITY, CARDS, ENEMIES, FIGHTS, COMBOS, POOL, MIN_DECK, RELICS, HEROES, heroOf, CELLN, costAt, relicAt, order, newGame, act, computeBoard, links, preview, intent, incoming, nbrs };
 })();
 if (typeof module !== 'undefined') module.exports = GAME;
