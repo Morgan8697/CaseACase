@@ -23,7 +23,6 @@ h1,h2,.go,.cv,.cost,.sx{font-family:"Luckiest Guy",Impact,"Arial Black",sans-ser
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
 h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.05;color:var(--paper);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500;font-size:15px}
-.meta button,.ovb .acts button:not(.go):not(.lnk){background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:40px;box-shadow:3px 3px 0 var(--ink);font-weight:600}
 
 /* Ennemis */
 .foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:720px;width:100%;margin:0 auto}
@@ -55,10 +54,6 @@ h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.05;color:var(--paper)
 .rlb{position:absolute;right:2cqi;bottom:2cqi;z-index:2;font-size:max(13px,18cqi);line-height:1;background:var(--paper);border:2px solid var(--ink);border-radius:50%;width:max(20px,26cqi);height:max(20px,26cqi);display:grid;place-items:center}
 .rlb.r-R{border-color:#3fb6e8}.rlb.r-E{border-color:#e04f9e}.rlb.r-L{border-color:#ffc93c}
 .rels{display:grid;gap:8px;text-align:left}
-.relt{display:flex;gap:10px;align-items:center;background:#fff8ea;border:3px solid var(--ink);border-radius:14px;padding:8px 10px;color:var(--ink);font:inherit;text-align:left;box-shadow:3px 3px 0 var(--ink)}
-.relt.r-R{border-color:#2b8fbf}.relt.r-E{border-color:#b8337c}.relt.r-L{border-color:#d9a400;background:#fff3c9}
-.relt.sel{outline:4px solid var(--orange);outline-offset:1px}
-.relt .ri{font-size:30px;line-height:1}.relt b{display:flex;align-items:center;gap:6px}.relt small{display:block;font-size:14px;line-height:1.3}.relt em{display:block;font-size:13px;opacity:.75;font-style:normal}
 .mini{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center}
 .mc{width:52px;height:52px;border:3px dashed #2b1a10;border-radius:10px;background:var(--wood2);color:#ffd66b;font-size:24px;display:grid;place-items:center;padding:0}
 .mc.sel{border:3px solid var(--ink);background:var(--orange);color:var(--ink)}
@@ -139,10 +134,6 @@ h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.05;color:var(--paper)
 
 .over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1d1a16aa;padding:16px}
 .over[hidden]{display:none}
-.ovb{background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:24px;max-width:420px;text-align:center;display:grid;gap:12px}
-.ovb h2{font-size:44px;margin:0;color:var(--red)}
-.ovb p{margin:0}
-.ovb div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
 /* Téléphone : héros en bandeau sous la grille, cartes compactes */
 @media (max-width:640px){
@@ -150,7 +141,6 @@ h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.05;color:var(--paper)
   h1{font-size:22px;text-shadow:2px 2px 0 var(--ink)}
   .top{flex-wrap:nowrap}
   .meta{font-size:13px;gap:6px;flex-wrap:nowrap}.meta .sd{display:none}
-  .meta button{min-height:34px;padding:2px 9px;font-size:14px;box-shadow:2px 2px 0 var(--ink);border-width:2.5px}
   .foe{padding:4px 3px 5px;border-radius:12px;box-shadow:3px 3px 0 var(--ink);gap:2px}
   .foe .spr{height:clamp(32px,5.5vh,60px)}
   .nm{font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -219,25 +209,14 @@ button.card.big{cursor:pointer}
 .pile em{grid-column:2;font-style:normal;font-size:10px;color:var(--violet)}
 
 .over{overflow:auto}
-.ovb{max-height:calc(100dvh - 32px);overflow:auto}
-.ovb.wide{max-width:640px}
-.ovb .acts{position:sticky;bottom:0;background:var(--paper);padding:8px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
-.relt .gem{width:18px;height:18px;flex:none}
 .meta button.arm{background:var(--orange)}
-.relt .ri{flex:none;width:36px;text-align:center}
-.relt>span:last-child{min-width:0;flex:1}
 .ovb .rels{display:grid;grid-template-columns:1fr;gap:8px}
 .ovb .relt{width:100%}
 .ovb .mini{display:grid;grid-template-columns:repeat(3,46px);gap:6px;justify-content:center}
-.ovb.relic{gap:8px}
-.ovb.relic h2{font-size:30px;line-height:1.05}
-.ovb.relic>p{font-size:14px;line-height:1.3}
 .ovb.relic .sub b{color:var(--red)}
 .ovb.relic .mc{width:46px;height:46px}
-.ovb.relic .relt{padding:6px 10px}
 .go.sm{width:auto;min-height:44px;font-size:17px;padding:4px 16px 0}
 .lnk{background:none!important;border:0!important;box-shadow:none!important;text-decoration:underline;font-weight:600;padding:0 4px!important;min-height:0!important}
-.sub{font-size:14px}
 .warn{color:var(--red);font-weight:600}
 .path{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:0}
 .path li{display:flex;align-items:center}
@@ -250,7 +229,6 @@ button.card.big{cursor:pointer}
 .sheet{place-items:end center;padding:0}
 .shb{width:min(820px,100%);max-height:88dvh;overflow:auto;background:var(--paper);border:4px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;padding:12px 14px 24px;box-shadow:0 -6px 0 #0003}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:-12px;background:var(--paper);padding:4px 0;z-index:3}
-.tabs button{border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;background:#fff;font-weight:600;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
 .tabs .x{margin-left:auto;width:38px;height:38px;padding:0;border-radius:50%;font-size:16px}
 .shb .sub{margin:6px 2px 0}
@@ -277,8 +255,6 @@ button.card.big{cursor:pointer}
   .card.big .tx{display:block;font-size:10.5px;line-height:1.2}.card.big .tg{display:inline-block;font-size:10px}
   .rl{font-size:9.5px}
   .grid{gap:12px 8px;padding-top:10px}
-  .ovb{padding:16px 10px}
-  .ovb h2{font-size:34px}
   .pile{min-height:36px;padding:2px 6px;font-size:11px}
   .pile b{font-size:14px}
   .hrow{gap:6px}
@@ -306,15 +282,11 @@ button.card.big{cursor:pointer}
 .evi{display:grid;place-items:center;margin:-4px auto 0}
 .evi .ic{width:84px;height:84px;filter:drop-shadow(4px 4px 0 var(--ink));animation:bob 2.4s ease-in-out infinite}
 .ovb .evos{display:grid;grid-template-columns:1fr;gap:10px}
-.evo{display:grid;gap:2px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px}
-.evo b{font:400 22px/1.1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.02em;color:var(--red)}
-.evo small{font-size:14px;line-height:1.3}
-.evo:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
 /* Animations du tour */
 .banner{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none}
 .banner[hidden]{display:none}
-.banner>div{display:grid;justify-items:center;gap:4px;background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:14px 26px;animation:slam .5s cubic-bezier(.2,1.6,.4,1) both;max-width:90vw;text-align:center}
+.banner>div{display:grid;justify-items:center;gap:4px;background:var(--paper);border:4px solid var(--ink);border-radius:var(--r-l);box-shadow:var(--sh-l);padding:14px 26px;animation:slam .5s cubic-bezier(.2,1.6,.4,1) both;max-width:90vw;text-align:center}
 .banner b{font:400 34px/1.05 "Luckiest Guy",Impact,sans-serif;letter-spacing:.03em;color:var(--red)}
 .banner small{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
 .banner.foes>div{background:var(--ink)}.banner.foes b{color:#ffd66b;font-size:28px}
@@ -359,9 +331,7 @@ button.card.big{cursor:pointer}
 /* ===== v2.7 : corrections du playtest (téléphone surtout) ===== */
 .cnt .c2::before{content:" · "}
 .pv .smo{display:none}
-.chipbtn{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 14px;min-height:38px;font-weight:600;box-shadow:2px 2px 0 var(--ink);margin-left:4px}
 .ovb .tip{opacity:.8;margin-top:-4px}
-.back{position:sticky;top:10px;z-index:5;display:block;margin:0 auto 16px;background:#ffd66b;color:var(--ink);border:3px solid var(--paper);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700;box-shadow:3px 3px 0 #000}
 /* Main : on peut défiler, la 1re carte n'est jamais coupée */
 .hand{justify-content:flex-start;padding:16px 12px 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .hand>:first-child{margin-left:auto}.hand>:last-child{margin-right:auto}
@@ -378,7 +348,6 @@ button.card.big{cursor:pointer}
 .cell.d2 .cc,.cell.d3 .cc{padding-top:1cqi;gap:1.5cqi;max-height:40cqi}
 /* Ligne d'aide entière */
 #hint{display:block;-webkit-line-clamp:unset;overflow:visible}
-.tabs button{min-height:38px}
 @media (max-width:640px){
   /* La grille garde sa taille : le reste se serre, et la page défile un peu si besoin */
   .app{height:auto;min-height:100dvh;grid-template-rows:auto auto auto auto;gap:6px}
@@ -386,7 +355,6 @@ button.card.big{cursor:pointer}
   .bw{height:clamp(250px,calc(100dvh - 430px),calc(100vw - 20px))}
   h1{font-size:18px;-webkit-text-stroke:1px var(--ink)}
   .meta{gap:6px}
-  .meta button{min-height:40px;min-width:40px;padding:2px 8px;font-size:15px}
   .cnt{display:grid;line-height:1.1;font-size:12px}.cnt .c2::before{content:none}
   .foe .spr{height:clamp(28px,4.6vh,50px)}
   .intent{font-size:10.5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -402,12 +370,10 @@ button.card.big{cursor:pointer}
   .card .nm{font-size:11px}
   #hint{font-size:12px;line-height:1.25}
   .over{padding:8px}
-  .ovb{padding:14px 10px}
   .card.big{width:108px;padding:18px 5px 7px}
   .card.big .nm{font-size:13px}
   .card.big .tx{font-size:12px;line-height:1.25}.card.big .tg{font-size:11px}
   .card .rl{font-size:11px}
-  .tabs button{min-height:40px;padding:3px 12px}
 }
 
 /* v2.8 : PV sur l'écran des événements */
@@ -491,7 +457,6 @@ button.card.big{cursor:pointer}
   h1{font-size:15px;line-height:1;-webkit-text-stroke:.8px var(--ink);text-shadow:1.5px 1.5px 0 var(--ink);flex:none}
   .meta{gap:5px;min-width:0;flex:1;justify-content:flex-end}
   .meta .cnt{flex:none;font-size:12px}
-  .meta button{min-height:36px;min-width:36px;padding:0 6px;font-size:14px;border-radius:10px;white-space:nowrap;line-height:1}
   .meta button.arm{font-size:12px;padding:0 5px}
   #deckBtn{display:inline-flex;align-items:center;gap:1px}
   .snd .snic{width:19px;height:19px}
@@ -500,6 +465,68 @@ button.card.big{cursor:pointer}
   .shield b{font-size:12.5px}.heart b{font-size:10.5px}
   .hprow{gap:4px}
 }
+/* v3.2 ordre de jeu */
+.cell .ord{position:absolute;left:2cqi;bottom:2cqi;z-index:3;width:max(17px,22cqi);height:max(17px,22cqi);border-radius:50%;background:var(--ink);color:#fff4dc;font-weight:800;font-size:max(10px,13cqi);font-style:normal;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2px #fff4dc;pointer-events:none}
+.cell.lit .ord{background:#ffc93c;color:var(--ink);transform:scale(1.2);transition:transform .15s}
+/* ===== Base commune : une seule source pour les tailles, les bords, les ombres, les boutons et les boîtes à choisir.
+   Tous les écrans (choix du personnage, reliques, événements, récompenses, fin de partie, piles) reprennent ces règles. ===== */
+:root{
+  --bw:3px;--bw-s:2.5px;                         /* bords : normal, fin */
+  --r-s:10px;--r:14px;--r-l:22px;                /* coins : bouton, boîte, fenêtre */
+  --sh-s:2px 2px 0 var(--ink);--sh:3px 3px 0 var(--ink);--sh-l:8px 8px 0 var(--ink);  /* ombres */
+  --fs-xs:12px;--fs-s:14px;--fs:16px;--fs-title:32px;   /* textes : petit, courant, nom, titre de fenêtre */
+  --tap:44px;                                    /* hauteur d'un bouton qu'on touche */
+  --tile:#fff8ea;--tile-sel:#fff3c9;             /* fond d'une boîte à choisir, puis choisie */
+}
+@media (max-width:640px){:root{--fs-s:13px;--fs:15px;--fs-title:26px;--tap:40px}}
+
+/* Fenêtres par-dessus le jeu */
+/* Une seule colonne, toujours : titre, texte, contenu, boutons. (La fenêtre ne doit jamais porter une classe déjà prise par un morceau du jeu, comme .hero.) */
+.ovb{background:var(--paper);border:4px solid var(--ink);border-radius:var(--r-l);box-shadow:var(--sh-l);padding:20px;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;text-align:center;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:none;align-content:start}
+.ovb.wide{max-width:640px}
+.ovb h2{font-size:var(--fs-title);line-height:1.05;margin:0;color:var(--red)}
+.ovb p{margin:0}
+.ovb>p,.sub{font-size:var(--fs-s);line-height:1.35}
+.ovb .acts{position:sticky;bottom:0;background:var(--paper);padding:8px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+@media (max-width:640px){.ovb{padding:14px 10px}}
+
+/* Boutons secondaires : même bord, même ombre, même hauteur partout */
+.meta button,.ovb .acts button:not(.go):not(.lnk),.chipbtn,.tabs button,.back{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:4px 14px;min-height:var(--tap);box-shadow:var(--sh);font-weight:600;font-size:var(--fs-s);line-height:1.1}
+.meta button:active,.ovb .acts button:not(.go):not(.lnk):active,.chipbtn:active,.tabs button:active{transform:translate(2px,2px);box-shadow:none}
+.chipbtn,.tabs button,.back{border-radius:999px;border-width:var(--bw-s);box-shadow:var(--sh-s)}
+.chipbtn{margin-left:4px}
+.tabs button{box-shadow:none}
+.back{position:sticky;top:10px;z-index:5;display:block;margin:0 auto 16px;background:#ffd66b;border-color:var(--paper);box-shadow:3px 3px 0 #000;padding:8px 18px;font-weight:700}
+@media (max-width:640px){
+  /* En-tête : les boutons restent petits pour tenir sur une ligne */
+  .meta button{min-height:36px;min-width:36px;padding:0 6px;font-size:14px;border-width:var(--bw-s);box-shadow:var(--sh-s);white-space:nowrap;line-height:1}
+}
+
+/* Boîtes à choisir : personnage, relique, choix d'événement */
+.relt,.herot,.evo{position:relative;min-width:0;background:var(--tile);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);font:inherit;padding:8px 10px}
+button.relt:active,.herot:active,.evo:active{transform:translate(2px,2px);box-shadow:none}
+.relt b,.herot b,.evo b{display:block;font-weight:700;font-size:var(--fs);line-height:1.15}
+.relt small,.herot small,.evo small{display:block;font-size:var(--fs-s);line-height:1.3}
+.relt.r-R{border-color:#2b8fbf}.relt.r-E{border-color:#b8337c}.relt.r-L{border-color:#d9a400;background:var(--tile-sel)}
+.relt.sel,.herot.sel{border-color:var(--orange);background:var(--tile-sel);box-shadow:3px 3px 0 var(--orange);transform:translateY(-2px)}
+.relt.sel::after,.herot.sel::after{content:"✓";position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;border:var(--bw) solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1}
+/* Relique : icône à gauche, texte à droite */
+.relt{display:flex;gap:10px;align-items:center;text-align:left}
+.relt .ri{flex:none;width:36px;text-align:center;font-size:30px;line-height:1}
+.relt>span:last-child{min-width:0;flex:1}
+.relt b{display:flex;align-items:center;gap:6px}
+.relt .gem{width:18px;height:18px;flex:none}
+.relt em{display:block;font-size:var(--fs-xs);opacity:.75;font-style:normal}
+/* Personnage : dessin en haut, texte dessous; les 4 boîtes ont la même taille */
+.ovb .heros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin:2px 0;text-align:center}
+.herot{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;width:100%;height:100%;padding:8px 6px 10px;text-align:center}
+.herot .hs{display:block;width:64px;height:58px;flex:none}.herot .hs svg{width:100%;height:100%}
+.herot i{display:block;font-style:normal;font-size:var(--fs-xs);opacity:.75}
+.herot small{margin-top:4px}
+@media (max-width:640px){.herot .hs{width:50px;height:44px}}
+/* Choix d'événement : une ligne par choix */
+.evo{display:grid;gap:2px;text-align:left;padding:10px 14px}
+.evo b{color:var(--red)}
 </style>
 </head>
 <body>
@@ -525,7 +552,7 @@ button.card.big{cursor:pointer}
   <div class="gin">
     <div>
       <h2>Combos de voisinage</h2>
-      <p class="rules">Une expédition de 8 combats, avec 2 élites, jusqu’à l’Épouvantail en chef. Entre les combats, des événements sur le chemin te proposent un choix : soin, carte, relique ou risque. Touche l’écran pendant une animation pour la passer. Chaque tour : 3 énergie, 5 cartes. Pose-les sur les cases libres, puis touche Jouer. Les cartes s’activent de gauche à droite et de haut en bas, avec leurs combos. Seules les voisines directes (haut, bas, gauche, droite) comptent. Touche un ennemi pour le cibler. La Brûlure inflige sa valeur à l’ennemi au début de son tour, puis baisse de 1 (3 Brûlure : 3 dégâts, puis il en reste 2). Après chaque victoire : prends une carte parmi trois, retire une carte de ton deck, ou passe. Au départ, après le 2e combat et après l’élite, tu plantes une relique sur une case : toute carte posée sur cette case profite de son effet.</p>
+      <p class="rules">Une expédition de 8 combats, avec 2 élites, jusqu’à l’Épouvantail en chef. Entre les combats, des événements sur le chemin te proposent un choix : soin, carte, relique ou risque. Touche l’écran pendant une animation pour la passer. Chaque tour : 3 énergie, 5 cartes. Pose-les sur les cases libres, puis touche Jouer. Les cartes se jouent l’une après l’autre, de gauche à droite et de haut en bas : le petit numéro sur chaque carte posée donne son ordre. Certaines reliques changent cet ordre ou en profitent. Seules les voisines directes (haut, bas, gauche, droite) comptent. Touche un ennemi pour le cibler. La Brûlure inflige sa valeur à l’ennemi au début de son tour, puis baisse de 1 (3 Brûlure : 3 dégâts, puis il en reste 2). Après chaque victoire : prends une carte parmi trois, retire une carte de ton deck, ou passe. Au départ, après le 2e combat et après l’élite, tu plantes une relique sur une case : toute carte posée sur cette case profite de son effet.</p>
       <ul id="combos"></ul>
     </div>
     <div>
@@ -678,7 +705,24 @@ const GAME = (() => {
     etoile: { name: 'Étoile filante', ic: '✨', r: 'E', mult: 1.5, txt: 'Cette case multiplie par 1,5, comme la case étoile (bonus aux voisines compris).' },
     graine: { name: 'Graine d’or', ic: '🌰', r: 'E', grow: 2, txt: 'La carte posée ici gagne +2 par combat gagné depuis que la graine est plantée.' },
     cloche: { name: 'Cloche', ic: '🔔', r: 'L', twice: true, txt: 'La carte posée ici s’active deux fois.' },
+    // Reliques d'ordre : les cartes se jouent l'une après l'autre (numéros sur la grille), et l'ordre compte.
+    lievre: { name: 'Lièvre', ic: '', r: 'C', first: true, txt: 'La carte posée ici est jouée en premier.' },
+    escargot: { name: 'Escargot', ic: '', r: 'C', last: true, txt: 'La carte posée ici est jouée en dernier.' },
+    relais: { name: 'Relais', ic: '', r: 'C', relay: 3, txt: 'La carte jouée juste après celle-ci gagne +3.' },
+    neige: { name: 'Boule de neige', ic: '', r: 'R', snow: 2, txt: 'La carte posée ici gagne +2 par carte jouée avant elle.' },
+    tresse: { name: 'Tresse', ic: '', r: 'R', braid: 5, txt: 'La carte posée ici gagne +5 si la carte jouée juste avant est d’une autre famille.' },
+    coq: { name: 'Coq matinal', ic: '', r: 'R', dawn: true, txt: 'Jouée en premier, la carte posée ici vaut double.' },
+    miroir: { name: 'Miroir de poche', ic: '', r: 'E', mirror: true, txt: 'La carte posée ici rejoue aussi la carte jouée juste avant.' },
+    ritournelle: { name: 'Ritournelle', ic: '', r: 'L', reprise: true, txt: 'Jouée en dernier, la carte posée ici rejoue aussi la première carte du tour.' },
   };
+  // Personnages jouables : chacun a un petit avantage passif d'une ligne. Sans personnage (vieille sauvegarde) = Brin.
+  const HEROES = {
+    brin: { name: 'Brin', title: 'chevalier de mousse', txt: 'Commence avec 45 PV au lieu de 40.', hp: 5 },
+    pique: { name: 'Pique', title: 'la hérissonne', txt: 'Chaque tour, tu as 3 Épines.', thorns: 3 },
+    lucie: { name: 'Lucie', title: 'la luciole', txt: 'La première carte jouée chaque tour pose aussi 3 Brûlure.', firstBurn: 3 },
+    tic: { name: 'Tic', title: 'le grillon', txt: 'La dernière carte jouée chaque tour gagne +2.', lastAdd: 2 },
+  };
+  const heroOf = S => HEROES[S.hero] || HEROES.brin;
   const RELIC_W = { start: { C: 60, R: 35, E: 5, L: 0 }, mid: { C: 40, R: 42, E: 15, L: 3 }, elite: { C: 0, R: 50, E: 38, L: 12 } };
   const CELLN = ['en haut à gauche', 'en haut', 'en haut à droite', 'à gauche', 'au centre', 'à droite', 'en bas à gauche', 'en bas', 'en bas à droite'];
   const COMBOS = [
@@ -717,7 +761,7 @@ const GAME = (() => {
     };
     S.deck = STARTER.map(k => ({ id: S.nextId++, k }));
     startFight(S, []);
-    S.relicOffer = rollRelics(S, RELIC_W.start); S.phase = 'relic';
+    S.phase = 'hero'; S.hero = null;
     return S;
   }
 
@@ -743,7 +787,7 @@ const GAME = (() => {
     S.turn++;
     if (!S.keepArmor) S.armor = 0;
     else if (S.armor) ev.push({ t: 'note', txt: `Le fort de racines garde ${S.armor} armure.` });
-    S.keepArmor = false; S.thorns = 0;
+    S.keepArmor = false; S.thorns = heroOf(S).thorns || 0;
     S.energy = Math.max(0, S.maxEnergy - S.stolen + S.nextEnergy);
     if (S.stolen) ev.push({ t: 'note', txt: 'On t’a chapardé 1 énergie ce tour.' });
     const n = 5 + S.nextDraw;
@@ -767,8 +811,23 @@ const GAME = (() => {
     if (R.twice) { e.fx = [...e.fx, ...e.fx.map(f => ({ ...f }))]; e.combos.push(R.name + ' ×2'); }
   }
 
+  // Ordre de jeu : de gauche à droite et de haut en bas, sauf Lièvre (en premier) et Escargot (en dernier).
+  function order(S) {
+    const key = i => { const R = relicAt(S, i); return R && R.first ? -1 : R && R.last ? 99 : i; };
+    return [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i => S.board[i]).sort((a, b) => key(a) - key(b));
+  }
   function computeBoard(S) {
     const out = Array(9).fill(null);
+    const ord = order(S), rank = Array(9).fill(-1); ord.forEach((c, r) => { rank[c] = r; });
+    // Bonus des reliques d'ordre pour la carte de la case i (famille tag).
+    const ordBonus = (R, i, tag) => {
+      const o = { add: 0, combos: [], dbl: false }; if (!R) return o;
+      const r = rank[i];
+      if (R.snow && r > 0) { o.add += R.snow * r; o.combos.push(R.name + ' +' + R.snow * r); }
+      if (R.braid && r > 0) { const pk = S.board[ord[r - 1]].k; if (CARDS[pk].tag !== tag) { o.add += R.braid; o.combos.push(R.name + ' +' + R.braid); } }
+      if (R.dawn && r === 0) { o.dbl = true; o.combos.push(R.name + ' ×2'); }
+      return o;
+    };
     const card = i => (S.board[i] ? CARDS[S.board[i].k] : null);
     const tagAt = i => (S.board[i] ? CARDS[S.board[i].k].tag : null);
     const globals = S.board.map((b, i) => (b && CARDS[b.k].global ? i : -1)).filter(i => i >= 0);
@@ -812,10 +871,13 @@ const GAME = (() => {
       const R = rel(i);
       if (R && R.add) { e.val += R.add; e.combos.push(R.name + ' +' + R.add); }
       if (R && R.grow) { const g = R.grow * relicWins(S, i); if (g) { e.val += g; e.combos.push(R.name + ' +' + g); } }
+      const ob = ordBonus(R, i, d.tag);
+      if (ob.add) { e.val += ob.add; e.combos.push(...ob.combos.filter(c => !c.endsWith('×2'))); }
       if (R && R.aoe && (d.tag === 'lame' || d.tag === 'feu') && !e.aoe) { e.aoe = true; e.combos.push(R.name); }
       if (d.corner && CORNERS.includes(i)) { e.val *= 2; e.combos.push('Coin ×2'); }
       if (i === CENTER) { e.val = Math.floor(e.val * 1.5); e.star = true; }
       if (R && R.mult) { e.val = Math.floor(e.val * R.mult); e.combos.push(R.name + ' ×1,5'); }
+      if (ob.dbl) { e.val *= 2; e.combos.push(R.name + ' ×2'); }
       e.fx = [{ tag: e.tag, val: e.val, hits: e.hits, aoe: e.aoe, burn: e.burn, pierce: e.pierce, thorns: e.thorns, keep: e.keep, draw: e.draw, energy: e.energy, burnx2: e.burnx2, src: b.k }];
       relicFx(e, R, b.k);
       out[i] = e;
@@ -836,13 +898,16 @@ const GAME = (() => {
       const inherited = src.length === 1 ? [...src[0].combos, ...(src[0].star ? ['Étoile ×1,5'] : [])] : [];
       const R = rel(i), combos = [label, ...inherited, ...(d.copy === 'up2' ? ['Valeur ×2'] : [])];
       if (R) {
-        const g = (R.add || 0) + (R.grow ? R.grow * relicWins(S, i) : 0);
+        const ob = ordBonus(R, i, 'echo');
+        const g = (R.add || 0) + (R.grow ? R.grow * relicWins(S, i) : 0) + ob.add;
         for (const f of fx) {
           if (f.x) continue;
           if (g) f.val += g;
           if (R.aoe && (f.tag === 'lame' || f.tag === 'feu')) f.aoe = true;
           if (R.mult || i === CENTER) f.val = Math.floor(f.val * multOf(i));
+          if (ob.dbl) f.val *= 2;
         }
+        if (ob.dbl) combos.push(R.name + ' ×2');
         if (g) combos.push(R.name + ' +' + g);
         if (R.aoe) combos.push(R.name);
         if (R.mult) combos.push(R.name + ' ×1,5');
@@ -854,6 +919,34 @@ const GAME = (() => {
       relicFx(e, R, b.k);
       e.multi = e.fx.filter(f => !f.x).length > 1 ? e.fx.filter(f => !f.x).length : 0;
       out[i] = e;
+    }
+    // Reliques qui regardent la carte d'avant ou d'après dans l'ordre de jeu.
+    const copyOf = (e, from, why) => {
+      if (!from || !from.fx.length) return;
+      e.fx.push(...from.fx.map(f => ({ ...f })));
+      e.combos.push(why + ' : ' + CARDS[from.k].name);
+      e.multi = e.fx.filter(f => !f.x).length > 1 ? e.fx.filter(f => !f.x).length : 0;
+    };
+    ord.forEach((i, r) => {
+      const e = out[i], R = rel(i); if (!e || !R || e.junk) return;
+      if (R.mirror && r > 0) copyOf(e, out[ord[r - 1]], R.name);
+      if (R.reprise && r > 0 && r === ord.length - 1) copyOf(e, out[ord[0]], R.name);
+      if (R.relay && r < ord.length - 1) {
+        const n = out[ord[r + 1]];
+        if (n && !n.junk && n.fx.length) { for (const f of n.fx) if (!f.x) f.val += R.relay; n.val += R.relay; n.combos.push(R.name + ' +' + R.relay); }
+      }
+    });
+    // Avantage du personnage : première ou dernière carte jouée du tour.
+    const H = heroOf(S), live = ord.filter(i => out[i] && !out[i].junk && out[i].fx.length);
+    if (H.firstBurn && live.length) {
+      const e = out[live[0]];
+      e.fx.push({ tag: 'feu', val: 0, hits: 1, aoe: false, burn: H.firstBurn, pierce: false, thorns: 0, keep: false, draw: 0, energy: 0, burnx2: false, src: e.k, x: true });
+      e.combos.push(H.name + ' : Brûl. ' + H.firstBurn);
+    }
+    if (H.lastAdd && live.length) {
+      const e = out[live[live.length - 1]];
+      for (const f of e.fx) if (!f.x) f.val += H.lastAdd;
+      e.val += H.lastAdd; e.combos.push(H.name + ' +' + H.lastAdd);
     }
     return out;
   }
@@ -898,7 +991,7 @@ const GAME = (() => {
     // Brûlure : on joue la grille sur une copie pour savoir ce que chaque ennemi recevra vraiment
     // (un effet « à tous » en donne une part à chacun, un ennemi tué avant ne prend rien, Fournaise double).
     const T = JSON.parse(JSON.stringify(S)), ev = [];
-    for (const e of c) if (e) for (const f of e.fx) applyFx(T, f, ev);
+    for (const i of order(S)) if (c[i]) for (const f of c[i].fx) applyFx(T, f, ev);
     p.burnBy = S.enemies.map(() => 0);
     for (const x of ev) if (x.t === 'burn') p.burnBy[x.who] += x.v;
     p.burn = p.burnBy.reduce((s, v) => s + v, 0);
@@ -947,7 +1040,7 @@ const GAME = (() => {
 
   function resolve(S, ev) {
     const c = computeBoard(S);
-    for (let i = 0; i < 9; i++) {
+    for (const i of order(S)) {
       const e = c[i]; if (!e) continue;
       ev.push({ t: 'cell', i });
       for (const f of e.fx) applyFx(S, f, ev);
@@ -1063,6 +1156,16 @@ const GAME = (() => {
   function act(state, a) {
     const S = structuredClone(state), ev = [];
     const fail = error => ({ state, events: [], error });
+    if (S.phase === 'hero') {
+      if (a.t !== 'hero' || !HEROES[a.k]) return fail('Choisis un personnage.');
+      const H = HEROES[a.k]; S.hero = a.k;
+      if (H.hp) { S.maxHp += H.hp; S.hp += H.hp; }
+      if (H.thorns) S.thorns = H.thorns;
+      ev.push({ t: 'note', txt: `${H.name}, ${H.title}, part en expédition.` });
+      S.relicOffer = rollRelics(S, RELIC_W.start); S.phase = 'relic';
+      S.log = ev.map(e => e.txt).filter(Boolean).slice(-14);
+      return { state: S, events: ev };
+    }
     if (S.phase === 'relic') {
       if (a.t === 'relic') {
         const k = S.relicOffer && S.relicOffer[a.i]; if (!k) return fail('Relique introuvable.');
@@ -1137,7 +1240,7 @@ const GAME = (() => {
     return d;
   }
 
-  return { PATH, EVENTS, migrate, CENTER, CORNERS, TAGS, RARITY, CARDS, ENEMIES, FIGHTS, COMBOS, POOL, MIN_DECK, RELICS, CELLN, costAt, relicAt, newGame, act, computeBoard, links, preview, intent, incoming, nbrs };
+  return { PATH, EVENTS, migrate, CENTER, CORNERS, TAGS, RARITY, CARDS, ENEMIES, FIGHTS, COMBOS, POOL, MIN_DECK, RELICS, HEROES, heroOf, CELLN, costAt, relicAt, order, newGame, act, computeBoard, links, preview, intent, incoming, nbrs };
 })();
 if (typeof module !== 'undefined') module.exports = GAME;
 </script>
@@ -1175,6 +1278,14 @@ if (typeof module !== 'undefined') module.exports = GAME;
     etoile: `<path d="M4 26l9-7M3 20l8-4M8 30l8-8" stroke="#ffd66b" stroke-width="2.5" stroke-linecap="round"/><path d="M21 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#ffc93c" ${ICS}/>`,
     graine: `<path d="M8 13c0-4 4-7 8-7s8 3 8 7z" fill="#8a5a3b" ${ICS}/><path d="M16 6V3" stroke="${K}" stroke-width="2"/><path d="M9 13c0 9 4 15 7 16 3-1 7-7 7-16z" fill="#ffc93c" ${ICS}/><path d="M12 16c0 5 2 8 3 9" stroke="#fff2b8" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
     cloche: `<path d="M16 3v3" stroke="${K}" stroke-width="2"/><path d="M6 24c3-3 2-6 3-11 1-5 4-7 7-7s6 2 7 7c1 5 0 8 3 11z" fill="#ffc93c" ${ICS}/><path d="M11 12c0-3 2-4 3-4" stroke="#fff2b8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M4 24h24" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="27.5" r="2.5" fill="#8a5a3b" ${ICS}/><path d="M2 12q-1 4 1 7M30 12q1 4-1 7" stroke="#ffd66b" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    lievre: `<path d="M11 15C8 9 8 3 10.5 2.5S14 8 14 14M19 14c1-6 3-11 5.5-10.5S24 10 21 15.5" fill="#f2e6d5" ${ICS}/><ellipse cx="16" cy="21" rx="9" ry="8" fill="#f2e6d5" ${ICS}/><circle cx="12.5" cy="20" r="1.4" fill="${K}"/><circle cx="19.5" cy="20" r="1.4" fill="${K}"/><path d="M15 24h2l-1 1.2z" fill="#e88a9a" ${ICS}/><path d="M11.5 9c0 2 .5 4 1 5M22.3 8.5c-.5 2-1 4-1.6 5.5" stroke="#e88a9a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    escargot: `<path d="M3 26h20c3 0 5-2 5-4l-3-1" fill="#c9e08a" ${ICS}/><circle cx="14" cy="16" r="9" fill="#e0a15a" ${ICS}/><path d="M14 16a2.5 2.5 0 1 1 3-2.4 5 5 0 1 1-6 5.4 7.5 7.5 0 0 1 10-7" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/><path d="M25 21l1-6M28 21l1-5" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/><circle cx="26" cy="14.5" r="1.3" fill="${K}"/><circle cx="29.2" cy="15.3" r="1.3" fill="${K}"/>`,
+    relais: `<path d="M4 25L20 9l4 4L8 29z" fill="#ffc93c" ${ICS}/><path d="M7 22l3 3M11 18l3 3M15 14l3 3" stroke="${K}" stroke-width="1.6"/><path d="M20 4h8v8M28 4l-6 6" fill="none" stroke="#e2412b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    neige: `<circle cx="16" cy="17" r="11" fill="#eef6ff" ${ICS}/><path d="M16 9v16M9 13l14 8M23 13L9 21" stroke="#7cb3e8" stroke-width="2" stroke-linecap="round"/><path d="M5 9c2-2 4-3 6-3M27 25c-1 2-3 3-5 4" stroke="${K}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    tresse: `<path d="M12 3c-4 4 8 6 4 10s-8 6-4 10 8 6 4 6" fill="none" stroke="#e6b84a" stroke-width="5" stroke-linecap="round"/><path d="M20 3c4 4-8 6-4 10s8 6 4 10-8 6-4 6" fill="none" stroke="#c97a2a" stroke-width="5" stroke-linecap="round"/><path d="M12 3c-4 4 8 6 4 10s-8 6-4 10 8 6 4 6M20 3c4 4-8 6-4 10s8 6 4 10-8 6-4 6" fill="none" stroke="${K}" stroke-width="1.2" opacity=".6"/>`,
+    coq: `<path d="M10 9c0-3 2-5 3-4 0-2 3-3 4-1 1-2 4-1 3 2" fill="#e2412b" ${ICS}/><path d="M8 28c0-6 1-11 4-15 2-3 7-3 9 0 2 3 1 6-1 8l6-2c1 4-2 9-8 9z" fill="#fff4dc" ${ICS}/><path d="M21 14l5 1.5-5 1.5" fill="#ffc93c" ${ICS}/><path d="M19 17c1 2 1 4-1 5" fill="#e2412b" ${ICS}/><circle cx="17" cy="13.5" r="1.3" fill="${K}"/>`,
+    miroir: `<path d="M14 21l-6 9" stroke="#8a5a3b" stroke-width="4" stroke-linecap="round"/><path d="M14 21l-6 9" stroke="${K}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><ellipse cx="19" cy="12" rx="9" ry="10" fill="#c9a24a" ${ICS}/><ellipse cx="19" cy="12" rx="6.5" ry="7.5" fill="#d8eefc" ${ICS}/><path d="M15 9c1-2 3-3 5-3M15.5 13l5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
+    ritournelle: `<path d="M27 16a11 11 0 1 1-4-8.5" fill="none" stroke="#8b5bc4" stroke-width="3" stroke-linecap="round"/><path d="M24 3l-.5 5.5 5.5.5" fill="none" stroke="#8b5bc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22V11l7-2v11" fill="none" stroke="${K}" stroke-width="2"/><ellipse cx="12" cy="22" rx="2.8" ry="2.2" fill="${K}"/><ellipse cx="19" cy="20" rx="2.8" ry="2.2" fill="${K}"/>`,
   };
   const STARICON = `<path d="M16 3l3.8 8 8.7 1.2-6.3 6 1.5 8.6L16 22.7l-7.7 4.1 1.5-8.6-6.3-6L12.2 11z" fill="#ffc93c" ${ICS}/><path d="M12 13l3-1" stroke="#fff2b8" stroke-width="2" stroke-linecap="round"/>`;
   const EVICON = {
@@ -1274,6 +1385,44 @@ if (typeof module !== 'undefined') module.exports = GAME;
     <path d="M94 34l-6 46" stroke="#b3763f" stroke-width="7" stroke-linecap="round"/><path d="M94 34l-6 46" stroke="${K}" stroke-width="2" fill="none"/>
     <path d="M82 76h14" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
     <path d="M14 60l18-4v20c0 8-6 14-14 16-6-4-8-10-8-16z" fill="#2f7fd1" stroke="${K}" stroke-width="3"/></svg>`;
+  const HEROSPR = {
+    brin: HERO,
+    pique: `<svg viewBox="0 0 120 110" class="spr hero-spr" aria-hidden="true"><ellipse cx="60" cy="104" rx="38" ry="5" fill="#1d1a1633"/>
+      <path d="M22 86L12 70l14-2-8-16 16 2-2-18 16 8 4-18 12 14 10-16 4 18 16-8-2 18 16-2-8 16 14 2-10 16z" fill="#7a4a24" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="62" cy="74" rx="34" ry="24" fill="#9a6232" stroke="${K}" stroke-width="3.5"/>
+      <path d="M58 60c-10 0-22 8-24 20 6 10 20 14 32 10 8-4 12-12 10-20-2-6-10-10-18-10z" fill="#f3d3a2" stroke="${K}" stroke-width="3"/>
+      <circle cx="34" cy="80" r="5" fill="${K}"/>
+      <circle cx="52" cy="72" r="5" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="68" cy="72" r="5" fill="#fff" stroke="${K}" stroke-width="2.5"/>
+      <circle cx="51" cy="73" r="2.4" fill="${K}"/><circle cx="67" cy="73" r="2.4" fill="${K}"/>
+      <path d="M50 84q6 4 12 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="44" cy="80" r="3" fill="#f59a9a" opacity=".8"/><circle cx="72" cy="80" r="3" fill="#f59a9a" opacity=".8"/>
+      <path d="M90 92l14-30" stroke="#b3763f" stroke-width="6" stroke-linecap="round"/><path d="M100 56l10 4-6 8z" fill="#cfd6dc" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+    lucie: `<svg viewBox="0 0 120 110" class="spr hero-spr" aria-hidden="true"><ellipse cx="60" cy="104" rx="30" ry="5" fill="#1d1a1633"/>
+      <circle cx="60" cy="80" r="30" fill="#ffe46b" opacity=".35"/>
+      <path d="M58 50C40 24 16 28 18 44c2 12 22 16 38 10z" fill="#dff3ff" stroke="${K}" stroke-width="3" opacity=".95"/>
+      <path d="M64 50C82 24 106 28 104 44c-2 12-22 16-38 10z" fill="#dff3ff" stroke="${K}" stroke-width="3" opacity=".95"/>
+      <ellipse cx="60" cy="80" rx="16" ry="20" fill="#ffd23a" stroke="${K}" stroke-width="3.5"/>
+      <path d="M46 76h28M46 86h28" stroke="#f2a51a" stroke-width="3"/>
+      <circle cx="60" cy="48" r="18" fill="#3b3a5c" stroke="${K}" stroke-width="3.5"/>
+      <path d="M52 32c-4-10-10-14-16-14M68 32c4-10 10-14 16-14" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="36" cy="18" r="4" fill="#ffd23a" stroke="${K}" stroke-width="2"/><circle cx="84" cy="18" r="4" fill="#ffd23a" stroke="${K}" stroke-width="2"/>
+      <circle cx="53" cy="48" r="5" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="67" cy="48" r="5" fill="#fff" stroke="${K}" stroke-width="2.5"/>
+      <circle cx="54" cy="49" r="2.4" fill="${K}"/><circle cx="68" cy="49" r="2.4" fill="${K}"/>
+      <path d="M54 58q6 4 12 0" stroke="#fff4dc" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+    tic: `<svg viewBox="0 0 120 110" class="spr hero-spr" aria-hidden="true"><ellipse cx="58" cy="104" rx="38" ry="5" fill="#1d1a1633"/>
+      <path d="M44 34C34 14 20 6 8 8M54 30C52 12 46 2 36 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M70 84l22 6 8 12M40 86l-12 16" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M64 70l30-16 14 40" stroke="#3f9d4a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 70l30-16 14 40" stroke="${K}" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <ellipse cx="62" cy="74" rx="30" ry="18" fill="#5aa83a" stroke="${K}" stroke-width="3.5"/>
+      <path d="M40 66c14-6 32-6 46 4" stroke="#3f7d2a" stroke-width="3" fill="none"/>
+      <circle cx="40" cy="50" r="18" fill="#7cc94f" stroke="${K}" stroke-width="3.5"/>
+      <circle cx="34" cy="48" r="5.5" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="48" cy="48" r="5.5" fill="#fff" stroke="${K}" stroke-width="2.5"/>
+      <circle cx="35" cy="49" r="2.4" fill="${K}"/><circle cx="49" cy="49" r="2.4" fill="${K}"/>
+      <path d="M36 60q5 4 10 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M8 74l22-10" stroke="#8a5a1b" stroke-width="3" stroke-linecap="round"/><path d="M14 64c-6 6-4 16 4 16s8-8 4-12z" fill="#c9792e" stroke="${K}" stroke-width="2.5"/></svg>`,
+  };
+  const heroNow = () => GAME.heroOf(S);
+  const heroSpr = () => HEROSPR[S.hero] || HERO;
 
   // ---------- Raretés ----------
   const GEM = {
@@ -1313,7 +1462,7 @@ if (typeof module !== 'undefined') module.exports = GAME;
     return `<span class="intent ${c}">${esc(t)}</span>`;
   }
 
-  let view = null, rsel = null, prune = false, psel = null, rlsel = null, plsel = null;
+  let view = null, rsel = null, prune = false, psel = null, rlsel = null, plsel = null, hsel = null;
   const relOf = i => (S.relics && S.relics[i] ? GAME.RELICS[S.relics[i].k] : null);
   const relKey = i => (S.relics && S.relics[i] ? S.relics[i].k : null);
   const relBadge = (i, cls) => { const R = relOf(i); return R ? `<span class="${cls} r-${R.r}" aria-hidden="true">${ricon(relKey(i))}</span>` : ''; };
@@ -1348,7 +1497,8 @@ if (typeof module !== 'undefined') module.exports = GAME;
     const what = c.junk ? 'aucun effet' : c.fizzle ? 'aucun effet' : `${val}${hits ? ' × ' + c.hits : ''} ${lab}`;
     const RL = relOf(i), rtxt = RL ? ` Relique : ${RL.name}, ${RL.txt}` : '';
     const dens = pills.length >= 3 ? ' d3' : pills.length === 2 ? ' d2' : pills.length === 1 ? ' d1' : '', nl = d.name.length > 13 ? ' n3' : d.name.length > 9 ? ' n2' : '';
-    return `<button class="cell full t-${tag} r-${d.r}${dens}${nl}" data-cell="${i}" title="${esc(d.name + ' : ' + what + (pills.length ? ' (' + pills.join(', ') + ')' : '') + rtxt)}" aria-label="${esc(d.name + ', ' + what + (pills.length ? ', ' + pills.join(', ') : '') + '.' + rtxt + ' Toucher pour reprendre.')}">${relBadge(i, 'rlb')}
+    const rk = GAME.order(S).indexOf(i) + 1;
+    return `<button class="cell full t-${tag} r-${d.r}${dens}${nl}" data-cell="${i}" title="${esc(d.name + ' : ' + what + (pills.length ? ' (' + pills.join(', ') + ')' : '') + rtxt)}" aria-label="${esc(d.name + ', ' + what + (pills.length ? ', ' + pills.join(', ') : '') + '.' + rtxt + ' Toucher pour reprendre.')}"><i class="ord" aria-label="Jouée en ${rk}e">${rk}</i>${relBadge(i, 'rlb')}
       <span class="cb">${esc(d.name)}${c.star ? `<span class="stb" aria-hidden="true">${svgIcon(STARICON)}</span>` : ''}${d.r !== 'C' ? gem(d.r, 'gem cg') : ''}</span>
       <span class="vr">${glyph(shown)}<span class="cv">${val}${hits}</span></span>
       <span class="cl">${esc(lab)}</span>
@@ -1426,7 +1576,7 @@ if (typeof module !== 'undefined') module.exports = GAME;
 
     const pips = Array.from({ length: Math.max(S.maxEnergy, S.energy) }, (_, i) => `<i class="${i < S.energy ? 'on' : ''}"></i>`).join('');
     const next = [p.draw ? `+${p.draw} carte${p.draw > 1 ? 's' : ''}` : '', p.energy ? `+${p.energy} énergie` : ''].filter(Boolean).join(', ');
-    $('hero').innerHTML = `<div class="hid">${HERO}<div class="hn">Brin, chevalier de mousse</div></div>
+    $('hero').innerHTML = `<div class="hid" title="${esc(heroNow().txt)}">${heroSpr()}<div class="hn">${esc(heroNow().name + ', ' + heroNow().title)}</div></div>
       ${hpBar(p)}
       <div class="st">${S.armor ? `<span class="chip def">Armure ${S.armor}</span>` : ''}${S.thorns ? `<span class="chip atk">Épines ${S.thorns}</span>` : ''}</div>
       <div class="en" aria-label="Énergie ${S.energy}"><span>Énergie</span>${pips}</div>
@@ -1459,7 +1609,13 @@ if (typeof module !== 'undefined') module.exports = GAME;
     if (S.phase === 'play') { ov.hidden = true; return; }
     ov.hidden = false;
     let h = '';
-    if (S.phase === 'relic') {
+    if (S.phase === 'hero') {
+      const H = GAME.HEROES;
+      h = `<h2>Qui part en expédition ?</h2>
+        <p>Chaque personnage a un petit avantage pour toute l’expédition.</p>
+        <div class="heros">${Object.keys(H).map(k => `<button class="herot${hsel === k ? ' sel' : ''}" data-hero="${k}" aria-pressed="${hsel === k}"><span class="hs">${HEROSPR[k]}</span><span><b>${esc(H[k].name)}</b><i>${esc(H[k].title)}</i><small>${esc(H[k].txt)}</small></span></button>`).join('')}</div>
+        <div class="acts"><button id="heroGo" class="go sm" ${hsel ? '' : 'disabled'}>Partir</button></div>`;
+    } else if (S.phase === 'relic') {
       const first = S.fight === 0 && S.turn <= 1 && !S.reward, last = GAME.FIGHTS[S.fight - 1];
       h = `<h2>${first ? 'Choisis ta première relique' : last && last.elite ? 'Relique d’élite !' : 'Une relique t’attend'}</h2>
         ${first ? '' : pathHTML(S.node + (S.event ? 0 : 1))}
@@ -1499,12 +1655,13 @@ if (typeof module !== 'undefined') module.exports = GAME;
       h = `<h2>Victoire !</h2>${pathHTML(GAME.PATH.length)}<p>Le potager est sauvé au bout des ${GAME.FIGHTS.length} combats, avec ${S.hp} PV restants et un deck de ${S.deck.length} cartes.</p>
         <div class="acts"><button id="retry">Rejouer cette seed</button><button id="again" class="go sm">Nouvelle partie</button><button class="chipbtn" data-view="deck">Mon deck</button></div>`;
     } else {
-      h = `<h2>Défaite…</h2>${pathHTML(S.node)}<p>Brin tombe au combat ${S.fight + 1} sur ${GAME.FIGHTS.length} (${esc(GAME.FIGHTS[S.fight].name)}), au tour ${S.turn}. Groupe tes Lames, garde une Garde près d’elles, et retire les cartes faibles de ton deck.</p>
+      h = `<h2>Défaite…</h2>${pathHTML(S.node)}<p>${esc(heroNow().name)} tombe au combat ${S.fight + 1} sur ${GAME.FIGHTS.length} (${esc(GAME.FIGHTS[S.fight].name)}), au tour ${S.turn}. Groupe tes Lames, garde une Garde près d’elles, et retire les cartes faibles de ton deck.</p>
         <div class="acts"><button id="retry">Rejouer cette seed</button><button id="again" class="go sm">Nouvelle partie</button></div>`;
     }
     $('ovb').innerHTML = h;
-    $('ovb').classList.toggle('wide', S.phase === 'reward' || S.phase === 'relic');
+    $('ovb').classList.toggle('wide', S.phase === 'reward' || S.phase === 'relic' || S.phase === 'hero');
     $('ovb').classList.toggle('relic', S.phase === 'relic');
+    $('ovb').classList.toggle('pickhero', S.phase === 'hero');
     $('ovb').classList.toggle('event', S.phase === 'event');
   }
 
@@ -1813,7 +1970,7 @@ if (typeof module !== 'undefined') module.exports = GAME;
     intro: () => [
       { ms: 2900, html: scene('night', actor(SPRITE.limace, 'creep', 'left:4%;bottom:6%;width:30%') + actor(SPRITE.corbeau, 'fly', 'right:6%;top:16%;width:24%')), cap: 'Une nuit, au fond du potager…' },
       { ms: 3100, html: scene('dusk', actor(SPRITE.epouvantail, 'loom', 'left:30%;bottom:8%;width:40%') + actor(SPRITE.corbeau, 'fly', 'left:4%;top:10%;width:18%') + actor(SPRITE.corbeau, 'fly late', 'right:4%;top:20%;width:16%')), cap: 'L’Épouvantail en chef et ses nuisibles envahissent les plates-bandes.' },
-      { ms: 3200, html: scene('dawn', actor(HERO, 'walkin', 'left:34%;bottom:6%;width:32%')), cap: `Brin, chevalier de mousse, part les chasser : ${GAME.FIGHTS.length} combats jusqu’au Grand champ !` },
+      { ms: 3400, html: scene('dawn', ['brin', 'pique', 'lucie', 'tic'].map((k, i) => actor(HEROSPR[k], 'walkin', `left:${3 + i * 24}%;bottom:6%;width:22%;animation-delay:${i * 0.15}s`)).join('')), cap: `Quatre petits héros se lèvent pour les chasser : ${GAME.FIGHTS.length} combats jusqu’au Grand champ ! Qui part ?` },
     ],
     boss: () => [
       { ms: 2700, html: scene('wheat', ''), cap: 'Le Grand champ. Le vent tombe. Plus un corbeau ne chante.' },
@@ -1821,10 +1978,10 @@ if (typeof module !== 'undefined') module.exports = GAME;
     ],
     win: () => [
       { ms: 2700, sfx: 'die', html: scene('storm', actor(SPRITE.epouvantail, 'collapse', 'left:26%;bottom:4%;width:48%'), STRAW), cap: 'L’Épouvantail s’effondre dans un nuage de paille.' },
-      { ms: 3400, sfx: 'win', html: scene('dawn', actor(HERO, 'cheer', 'left:32%;bottom:6%;width:36%'), CONFETTI), cap: 'Le potager est sauvé ! Bravo, Brin.', cls: 'win' },
+      { ms: 3400, sfx: 'win', html: scene('dawn', actor(heroSpr(), 'cheer', 'left:32%;bottom:6%;width:36%'), CONFETTI), cap: `Le potager est sauvé ! Bravo, ${heroNow().name}.`, cls: 'win' },
     ],
     lose: foes => [
-      { ms: 2500, sfx: 'lose', html: scene('dusk', actor(HERO, 'faint', 'left:32%;bottom:6%;width:34%')), cap: 'Brin tombe dans la terre meuble…' },
+      { ms: 2500, sfx: 'lose', html: scene('dusk', actor(heroSpr(), 'faint', 'left:32%;bottom:6%;width:34%')), cap: `${heroNow().name} tombe dans la terre meuble…` },
       { ms: 3000, html: scene('night', foes.slice(0, 3).map((k, i, a) => actor(SPRITE[k], 'gloat', `left:${a.length === 1 ? 30 : 4 + i * (92 / a.length)}%;bottom:6%;width:${a.length === 1 ? 40 : 88 / a.length}%;animation-delay:${i * 0.15}s`)).join('')), cap: 'Les nuisibles gardent le potager… pour cette fois.', cls: 'lose' },
     ],
   };
@@ -1891,10 +2048,10 @@ if (typeof module !== 'undefined') module.exports = GAME;
         'Cases calculées : ' + c.map((e, i) => (e ? `${i}:${nm(e.k)}=${e.val}${e.burn ? ' brûl.' + e.burn : ''}${e.aoe ? ' tous' : ''}${e.combos.length ? ' [' + e.combos.join(', ') + ']' : ''}` : null)).filter(Boolean).join(' ; '),
         'ÉVÉNEMENTS', ...r.events.filter(e => e.t !== 'cell' && e.t !== 'act').map(e => '  ' + (e.txt || e.t + (e.v != null ? ' ' + e.v : ''))),
         'APRÈS', ...snap(r.state)];
-    } else if (['pick', 'prune', 'skip', 'relic', 'event'].includes(a.t)) {
+    } else if (['hero', 'pick', 'prune', 'skip', 'relic', 'event'].includes(a.t)) {
       const offer = before.phase === 'relic' ? ' (offertes : ' + before.relicOffer.map(k => GAME.RELICS[k].name).join(', ') + ')' : '';
       const evo = a.t === 'event' ? ` ${GAME.EVENTS[before.event].name} : ${GAME.EVENTS[before.event].opts[a.o].n}` : '';
-      lines = [head + evo + (a.t === 'pick' ? ' ' + nm(before.reward[a.i]) : '') + offer, ...r.events.map(e => '  ' + (e.txt || e.t))];
+      lines = [head + evo + (a.t === 'hero' ? ' ' + GAME.HEROES[a.k].name : '') + (a.t === 'pick' ? ' ' + nm(before.reward[a.i]) : '') + offer, ...r.events.map(e => '  ' + (e.txt || e.t))];
     } else return;
     TRACE.push(lines.join('\n'));
     if (TRACE.length > TRACE_MAX) TRACE = TRACE.slice(-TRACE_MAX);
@@ -1914,11 +2071,11 @@ if (typeof module !== 'undefined') module.exports = GAME;
   function dispatch(a) {
     const before = S, r = GAME.act(S, a);
     if (r.error) { $('hint').textContent = r.error; SND.sfx('error'); return false; }
-    SND.sfx({ place: 'place', unplace: 'unplace', pick: 'coin', relic: 'chime', event: 'chime', end: 'whoosh', prune: 'unplace' }[a.t] || 'tap');
+    SND.sfx({ place: 'place', unplace: 'unplace', pick: 'coin', relic: 'chime', hero: 'chime', event: 'chime', end: 'whoosh', prune: 'unplace' }[a.t] || 'tap');
     try { trace(a, before, r); } catch (e) { /* la trace ne doit jamais bloquer le jeu */ }
     S = r.state; fresh = false; persist(); show(before, r.state, a, r.events); return true;
   }
-  const reset = st => { TRACE = []; S = st; fresh = true; persist(); saveTrace(); sel = null; rsel = null; prune = false; psel = null; view = null; render(); cine('intro'); };
+  const reset = st => { TRACE = []; S = st; fresh = true; persist(); saveTrace(); hsel = null; sel = null; rsel = null; prune = false; psel = null; view = null; render(); cine('intro'); };
 
   document.addEventListener('click', ev => {
     const sb = ev.target.closest('#snd'); if (sb) { SND.toggle(); SND.unlock(); sndBtn(); return; }
@@ -1940,6 +2097,8 @@ if (typeof module !== 'undefined') module.exports = GAME;
     if (t.id === 'pDisc') { view = S.discard.length || !S.exile.length ? 'discard' : 'exile'; render(); return; }
     if (t.id === 'deckBtn') { view = 'deck'; render(); return; }
     // Reliques
+    if (t.dataset.hero != null) { hsel = t.dataset.hero; SND.sfx('tap'); render(); return; }
+    if (t.id === 'heroGo' && hsel) { const k = hsel; hsel = null; dispatch({ t: 'hero', k }); return; }
     if (t.dataset.relic != null) { rlsel = rlsel === +t.dataset.relic ? null : +t.dataset.relic; if (rlsel != null && plsel != null) { const i = rlsel, cell = plsel; rlsel = plsel = null; dispatch({ t: 'relic', i, cell }); } else { SND.sfx('tap'); render(); } return; }
     if (t.dataset.plant != null) { plsel = plsel === +t.dataset.plant ? null : +t.dataset.plant; if (rlsel != null && plsel != null) { const i = rlsel, cell = plsel; rlsel = plsel = null; dispatch({ t: 'relic', i, cell }); } else { SND.sfx('tap'); render(); } return; }
     if (t.id === 'plantOk' && rlsel != null && plsel != null) { const i = rlsel, cell = plsel; rlsel = plsel = null; dispatch({ t: 'relic', i, cell }); return; }
