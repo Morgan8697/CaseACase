@@ -1,21 +1,71 @@
-# Case à case : l’expédition (prototype v2)
+# Case à case : l’expédition — architecture du code
 
-La page publiée est un seul fichier, `index.html`. Il est assemblé à partir de `src/` par `sh build.sh`.
+Jeu de cartes tour par tour sur une grille 3×3, en JavaScript sans framework ni étape d’assemblage :
+le navigateur charge directement `index.html`, quatre feuilles de style et des modules ES (`import` / `export`).
 
-## Où trouver quoi
-- `src/jeu/` : les règles, sans aucun affichage (aussi écrites dans `build/logic.js` pour les tests).
-  - `1-donnees-cartes.js` : familles, raretés, les cartes.
-  - `2-donnees-ennemis-chemin.js` : ennemis, combats, chemin, événements.
-  - `3-donnees-reliques-personnages.js` : reliques, personnages, combos.
-  - `4-partie-et-tours.js` : nouvelle partie, début de combat, début de tour.
-  - `5-grille.js` : ordre de jeu, calcul de chaque case, aperçu.
-  - `6-combat.js` : dégâts, brûlure, tour des ennemis.
-  - `7-expedition-et-actions.js` : récompenses, événements, toutes les actions du joueur, anciennes sauvegardes.
-- `src/affichage/` : dessins et icônes, cartes et grille, écran, son, animations, cinématiques, trace, tutoriel, actions et sauvegarde.
-  - `8-tutoriel.js` : le petit combat guidé (bulles d’une ligne). Sa logique est `GAME.newTutorial()` dans `jeu/4-partie-et-tours.js`; il n’est jamais sauvegardé.
-- `src/page/` : le haut de la page, le style (CSS) et la structure de l’écran.
-  `5-base-commune.css` est la base de style partagée : tailles de texte, bords, ombres, un seul style de bouton et un seul style de boîte à choisir. Un nouvel écran doit reprendre ces règles plutôt que d’en inventer de nouvelles.
+## Lancer le jeu
+- En ligne : GitHub Pages sert `index.html` tel quel.
+- En local : les modules ES ne se chargent pas depuis `file://`. Il faut un petit serveur à la racine du repo,
+  par exemple `npx serve .` (ou `npm run serve`) ou `python3 -m http.server`, puis ouvrir l’adresse affichée.
 
-Les fichiers d’un même dossier sont des morceaux d’un seul script : on les assemble dans l’ordre du numéro.
-Pour ajouter une relique ou un personnage, il suffit en général de toucher `3-donnees-reliques-personnages.js`
-(et son dessin dans `affichage/1-icones-et-dessins.js`).
+## Tests
+`npm test` (Node 20 ou plus, aucune dépendance). Les tests jouent des parties au hasard, mais avec une seed fixée,
+et comparent une empreinte de chaque partie (actions, états, événements, aperçu de la grille) à celle de la v3.5,
+la dernière version assemblée en un seul fichier. Si une empreinte change, c’est que les règles ont changé.
+Après un vrai changement de règles voulu, il faut régénérer `tests/reference-v3.5.json` (et le renommer).
+
+## Arborescence
+```
+index.html                 structure de la page, liens vers les styles, <script type="module" src="src/main.js">
+src/
+  main.js                  point d’entrée : branche les écouteurs, remplit le guide, reprend la partie
+  jeu/                     les règles, sans aucun accès au DOM (tournent aussi dans Node)
+    index.js               l’API publique GAME (seul module importé par l’affichage)
+    cartes.js              familles, raretés, cartes, deck de départ, chances des raretés
+    ennemis-et-chemin.js   ennemis, combats, chemin de l’expédition, événements
+    reliques-et-personnages.js  reliques, personnages, textes des combos
+    hasard.js              générateur pseudo-aléatoire (mulberry32), son état est dans la partie
+    partie.js              nouvelle partie, tutoriel, début de combat et de tour
+    grille.js              voisines, ordre de jeu, calcul de chaque case, aperçu
+    combat.js              effets, Brûlure, tour des ennemis
+    expedition.js          act() : toutes les actions du joueur; récompenses, événements, migration des sauvegardes
+  affichage/               tout ce qui touche au DOM, au son et au stockage
+    etat.js                l’état partagé de l’interface (objet ui)
+    dessins.js             outils du DOM, icônes et personnages en SVG
+    cartes-et-grille.js    cartes, cases, intentions des ennemis, barres de PV
+    ecran.js               render() : dessine tout l’écran à partir de ui.S
+    animations.js          rejoue les événements d’un tour pas à pas
+    cinematiques.js        cinématiques, et show() : passage animé d’un état au suivant
+    son.js                 effets et musique fabriqués avec Web Audio
+    trace.js               trace de débogage (un bloc par tour joué)
+    tutoriel.js            le combat guidé
+    actions.js             clics, glisser-déposer, touches → GAME.act
+    guide.js               combos, reliques et cartothèque sous le jeu
+    sauvegarde.js          sauvegarde automatique, reprise, démarrage
+  styles/                  dans l’ordre de la cascade : base, cartes-et-reliques, telephone-et-ajouts, base-commune
+tests/
+```
+
+## Les principes
+1. **Règles pures et déterministes.** Une partie est un objet JSON (`S`). Le générateur de hasard garde son état
+   dans `S.rng` : la même seed et les mêmes actions donnent toujours la même partie, et sauvegarder revient à
+   `JSON.stringify(S)`.
+2. **Une seule porte d’entrée.** `GAME.act(S, action)` ne modifie jamais `S` : il renvoie `{ state, events }`
+   (le nouvel état et ce qui s’est passé, pour les animations) ou `{ error }`. Les fonctions de lecture
+   (`computeBoard`, `preview`, `incoming`, `links`) calculent l’aperçu à partir de l’état, sans rien changer.
+3. **L’affichage ne calcule aucune règle.** Il lit l’état, le dessine, et envoie des actions.
+4. **Un seul état partagé d’interface.** Un module ES ne peut pas réassigner une variable importée.
+   Ce que plusieurs modules lisent et modifient vit donc dans l’objet `ui` d’`affichage/etat.js` :
+   `ui.S` (la partie en cours), les sélections, la fenêtre ouverte, l’animation en cours.
+
+Le trajet d’un clic : `actions.js` → `GAME.act` → trace et sauvegarde → `show()` anime les événements → `render()`.
+
+## Sauvegarde
+Automatique sur l’appareil (`localStorage`, clé `cac-v2-save`), après chaque action. Le tutoriel, les cinématiques
+et le réglage du son n’entrent jamais dans la sauvegarde. Les anciennes sauvegardes (v2, v3) sont migrées à la reprise.
+
+## Ajouter du contenu
+- Une carte : `jeu/cartes.js`. Une relique ou un personnage : `jeu/reliques-et-personnages.js`,
+  puis son dessin dans `affichage/dessins.js`.
+- Un nouvel écran reprend `styles/base-commune.css` (tailles de texte, bords, ombres, un seul style de bouton).
+  Une fenêtre ne réutilise jamais une classe CSS du jeu.

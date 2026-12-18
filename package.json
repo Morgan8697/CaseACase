@@ -1,0 +1,10 @@
+{
+  "name": "case-a-case",
+  "private": true,
+  "description": "Case à case : l’expédition. Jeu de cartes tour par tour sur une grille 3×3, jouable dans le navigateur.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "npx --yes serve ."
+  }
+}
